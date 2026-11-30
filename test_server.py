@@ -2173,6 +2173,54 @@ class CloudSessionsTest(unittest.TestCase):
         req = uo.call_args_list[0][0][0]
         self.assertEqual(req.headers["Authorization"], "Bearer tok")
 
+    def test_http_get_retry_exhaustion_raises(self):
+        err = urllib.error.HTTPError("https://x", 500, "down", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=err) as uo, \
+             mock.patch.object(cloud_sessions.time, "sleep"):
+            with self.assertRaises(urllib.error.HTTPError):
+                cloud_sessions._http_get("https://x", "tok", retries=3)
+        self.assertEqual(uo.call_count, 3)
+
+    def test_http_get_no_retry_on_4xx(self):
+        err = urllib.error.HTTPError("https://x", 403, "forbidden", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=err) as uo:
+            with self.assertRaises(urllib.error.HTTPError):
+                cloud_sessions._http_get("https://x", "tok")
+        self.assertEqual(uo.call_count, 1)  # auth errors surface immediately
+
+    def test_fetch_stops_on_repeated_cursor(self):
+        page = {"items": [{"session_id": "s1"}], "has_next_page": True, "end_cursor": "same"}
+        with mock.patch.object(cloud_sessions, "_http_get", return_value=page) as g:
+            items = cloud_sessions.fetch_insights(("tok", "org-1", "https://api.test"))
+        self.assertEqual(len(items), 2)      # fetched twice, then broke on repeat cursor
+        self.assertEqual(g.call_count, 2)
+
+    def test_entries_lazy_loads_from_disk(self):
+        self.cache.write_text(json.dumps({"last_sync": 100, "error": None,
+                                          "sessions": {"devin-x": cloud_sessions.normalize(
+                                              {"session_id": "devin-x"}, now=5)}}))
+        ents = cloud_sessions.entries(path=self.cache)
+        self.assertEqual(list(ents), ["cloud:devin-x"])
+        self.assertEqual(ents["cloud:devin-x"]["src"], "cloud")
+
+    def test_normalize_missing_acus_keeps_previous(self):
+        e = cloud_sessions.normalize(self.ITEM, now=100)
+        item = {k: v for k, v in self.ITEM.items() if k != "acus_consumed"}
+        e2 = cloud_sessions.normalize(item, e, now=200)
+        self.assertEqual(e2["acus"], 12.5)          # last-known, not a bogus 0
+        self.assertEqual(e2["acus_snap"], [[100, 12.5]])  # no phantom drop recorded
+        e3 = cloud_sessions.normalize(item, now=200)      # no history: starts at 0
+        self.assertEqual(e3["acus"], 0.0)
+
+    def test_normalize_filters_non_http_urls(self):
+        item = {**self.ITEM, "url": "javascript:alert(1)",
+                "pull_requests": [{"pr_url": "javascript:x", "pr_state": "open"},
+                                  {"pr_url": "https://github.com/o/r/pull/1", "pr_state": "open"}]}
+        e = cloud_sessions.normalize(item, now=1)
+        self.assertIsNone(e["url"])
+        self.assertEqual(len(e["pull_requests"]), 1)
+        self.assertTrue(e["pull_requests"][0]["pr_url"].startswith("https://"))
+
     def test_sync_persists_and_ttl_gates(self):
         with mock.patch.object(cloud_sessions, "fetch_insights", return_value=[self.ITEM]) as fi:
             st = cloud_sessions.sync(path=self.cache, force=True)
@@ -2273,6 +2321,23 @@ class CloudSessionsTest(unittest.TestCase):
         self.assertAlmostEqual(est["per_session"]["c1"]["est_usd"], 2.4)
         self.assertAlmostEqual(est["per_session"]["c2"]["est_usd"], 1.6)
         self.assertAlmostEqual(est["residual_usd"], 4.0)
+
+    def test_drain_estimates_skips_unpriced_windows_for_calibration(self):
+        # window with only UNPRICED local usage can't certify cloud-only drain —
+        # treating it as cloud would inflate %/ACU and bias the allowance high
+        samples = [(1000, 90, 90, None, 99999), (2000, 90, 80, None, 99999)]
+        usage = {"at": 1500, "input": 1, "output": 1, "cache_write": 0, "cache_read": 0}
+        sessions = {
+            "cli:s": {"id": "s", "src": "cli", "title": "", "workspace": "", "created": 0,
+                      "last_activity": 0, "hidden": False, "models": [],
+                      "daily": [{"day": "2026-01-01", "model": "unpriced", "usage": [usage]}]},
+            "cloud:c1": self._cloud_entry("c1", [[0, 0.0], [1500, 5.0]]),
+        }
+        est = cloud_sessions.drain_estimates(samples, sessions,
+                                             lambda m, u, l=None: (None, None))
+        self.assertIsNone(est["pct_per_acu"])   # no clean calibration window
+        self.assertEqual(est["unpriced_usage"], 1)
+        self.assertIsNone(est["method"])        # implied is None too ($0 local cost)
 
     def test_drain_estimates_no_windows(self):
         est = cloud_sessions.drain_estimates([], {"cloud:c1": self._cloud_entry("c1", [[1, 5]])},

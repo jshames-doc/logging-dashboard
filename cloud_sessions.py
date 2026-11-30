@@ -21,6 +21,7 @@ import bisect
 import json
 import os
 import re
+import sys
 import threading
 import time
 import urllib.error
@@ -76,30 +77,33 @@ def _http_get(url, token, timeout=15, retries=3):
         except urllib.error.HTTPError as e:
             if (e.code == 429 or e.code >= 500) and attempt < retries - 1:
                 try:
-                    wait = float(e.headers.get("Retry-After")) if e.headers else delay
+                    wait = float(e.headers.get("Retry-After")) if e.headers else 0.0
                 except (TypeError, ValueError):
-                    wait = delay
-                time.sleep(min(wait, 30))
+                    wait = 0.0
+                time.sleep(min(max(wait, delay), 30))  # floor: Retry-After: 0 still backs off
                 delay *= 2
                 continue
             raise
     raise RuntimeError("unreachable")
 
 
-def fetch_insights(cfg, page_size=200):
+def fetch_insights(cfg, page_size=200, max_pages=50):
     """All SessionInsightsResponse items, following `end_cursor` while
-    `has_next_page` (`first` max is 200)."""
+    `has_next_page` (`first` max is 200). `max_pages` and a repeated-cursor
+    break bound the loop if the API misbehaves."""
     token, org, base = cfg
     items, after = [], None
-    while True:
+    for _ in range(max_pages):
         url = f"{base}/v3/organizations/{org}/sessions/insights?first={page_size}"
         if after:
             url += "&after=" + urllib.parse.quote(after, safe="")
         data = _http_get(url, token)
         items.extend(data.get("items") or [])
-        after = data.get("end_cursor") if data.get("has_next_page") else None
-        if not after:
+        nxt = data.get("end_cursor") if data.get("has_next_page") else None
+        if not nxt or nxt == after:
             return items
+        after = nxt
+    return items
 
 
 _REPO = re.compile(r"github\.com[/:]([^/\s]+)/([^/#?\s]+)")
@@ -138,10 +142,15 @@ def normalize(item, prev=None, now=None):
     drain attribution; `prev` is the previous normalized entry or None."""
     prev = prev or {}
     now = int(time.time()) if now is None else int(now)
+    http = lambda u: str(u or "").startswith(("http://", "https://"))  # rendered into href later
     prs = [{"pr_url": p.get("pr_url"), "pr_state": p.get("pr_state")}
-           for p in item.get("pull_requests") or [] if isinstance(p, dict)]
-    acus = _num(item.get("acus_consumed")) or 0.0
-    snap = [list(p) for p in prev.get("acus_snap") or [] if len(p) >= 2]
+           for p in item.get("pull_requests") or []
+           if isinstance(p, dict) and http(p.get("pr_url"))]
+    acus = _num(item.get("acus_consumed"))
+    if acus is None:
+        acus = prev.get("acus", 0.0)  # field omitted: keep last-known, not a bogus drop to 0
+    snap = [list(p) for p in prev.get("acus_snap") or []
+            if isinstance(p, (list, tuple)) and len(p) >= 2]
     if not snap or snap[-1][1] != acus:
         snap = (snap + [[now, acus]])[-MAX_SNAPSHOTS:]
     created = _int(item.get("created_at"), now)
@@ -165,7 +174,7 @@ def normalize(item, prev=None, now=None):
         "num_user_messages": _int(item.get("num_user_messages"), None),
         "session_size": item.get("session_size"),
         "devin_mode": item.get("devin_mode"),
-        "url": item.get("url"),
+        "url": item.get("url") if http(item.get("url")) else None,
         "origin": item.get("origin"),
         "parent_session_id": item.get("parent_session_id"),
         "child_session_ids": [c for c in item.get("child_session_ids") or [] if isinstance(c, str)],
@@ -195,8 +204,13 @@ def _lock_file(fd):
 
 def save(path=CLOUD_CACHE_PATH, lock_timeout=5.0):
     """Persist _mem under the same lock discipline as quota_history.json
-    (persistent .lock file, never unlinked; atomic tmp + replace)."""
+    (persistent .lock file, never unlinked; atomic tmp + replace). Logs to
+    stderr on failure — the sampler runs under pythonw, so prints there die
+    silently, but a lost save means lost acus_snap history."""
     path = Path(path)
+    with _lock:  # _mem is only consistent under the lock; reentrant for sync()
+        payload = {"last_sync": _mem["last_sync"], "error": _mem["error"],
+                   "sessions": _mem["sessions"] or {}}
     lock = path.with_suffix(".lock")
     deadline = time.monotonic() + lock_timeout
     try:
@@ -204,25 +218,33 @@ def save(path=CLOUD_CACHE_PATH, lock_timeout=5.0):
         fd = os.open(str(lock), os.O_CREAT | os.O_RDWR, 0o600)
     except OSError:
         return False
+    ok, locked = False, False
     try:
         while True:
             try:
                 _lock_file(fd)
+                locked = True
                 break
             except OSError:
                 if time.monotonic() >= deadline:
-                    return False
+                    break
                 time.sleep(0.05)
-        try:
-            tmp = path.with_suffix(".tmp")
-            tmp.write_text(json.dumps({"last_sync": _mem["last_sync"], "error": _mem["error"],
-                                       "sessions": _mem["sessions"] or {}}), encoding="utf-8")
-            tmp.replace(path)
-            return True
-        except OSError:
-            return False
+        if locked:
+            try:
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text(json.dumps(payload), encoding="utf-8")
+                tmp.replace(path)
+                ok = True
+            except OSError:
+                pass
     finally:
         os.close(fd)
+    if not ok:
+        try:
+            print(f"cloud_sessions: could not save {path}", file=sys.stderr)
+        except Exception:
+            pass
+    return ok
 
 
 def status():
@@ -244,7 +266,9 @@ def entries(path=CLOUD_CACHE_PATH):
 def sync(path=CLOUD_CACHE_PATH, force=False):
     """Fetch and persist cloud sessions, at most once per SYNC_TTL unless forced.
     A failed fetch keeps the last-good sessions and records the error instead.
-    Never raises — callers get the status dict."""
+    Never raises — callers get the status dict. The network fetch runs outside
+    _lock so /api/data (status()) never stalls on a slow API; last_attempt is
+    stamped up front so a second caller doesn't double-fetch in parallel."""
     with _lock:
         if _mem["sessions"] is None:
             _mem["sessions"], _mem["last_sync"], _mem["error"] = load(path)
@@ -255,16 +279,20 @@ def sync(path=CLOUD_CACHE_PATH, force=False):
         if not force and _mem["last_sync"] and now - _mem["last_attempt"] < SYNC_TTL:
             return status()
         _mem["last_attempt"] = now
-        try:
-            items = fetch_insights(cfg)
-            stamp = int(time.time())
-            prev = _mem["sessions"]
-            _mem["sessions"] = {
-                str(i["session_id"]): normalize(i, prev.get(str(i["session_id"])), stamp)
-                for i in items if isinstance(i, dict) and i.get("session_id")}
-            _mem["last_sync"], _mem["error"] = stamp, None
-        except Exception as e:  # surfaced via cloud.error; last-good sessions stay
+    try:
+        items = fetch_insights(cfg)
+    except Exception as e:  # surfaced via cloud.error; last-good sessions stay
+        with _lock:
             _mem["error"] = str(e)
+            save(path)
+            return status()
+    stamp = int(time.time())
+    with _lock:
+        prev = _mem["sessions"]
+        _mem["sessions"] = {
+            str(i["session_id"]): normalize(i, prev.get(str(i["session_id"])), stamp)
+            for i in items if isinstance(i, dict) and i.get("session_id")}
+        _mem["last_sync"], _mem["error"] = stamp, None
         save(path)
         return status()
 
@@ -312,11 +340,11 @@ def drain_estimates(samples, sessions, cost_fn, from_day=None, to_day=None, hidd
         windows.append((a[0], b[0], a[2] - b[2]))
     out = {"windows": len(windows), "delta": 0, "local_cost": 0.0, "pct_per_acu": None,
            "cloud_pct": 0.0, "adjusted_delta": 0.0, "per_session": {},
-           "residual_usd": 0.0, "method": None}
+           "residual_usd": 0.0, "unpriced_usage": 0, "method": None}
     if not windows:
         return out
     ends = [w[1] for w in windows]
-    local, dacu = [0.0] * len(windows), {}
+    local, unpriced, dacu = [0.0] * len(windows), [0] * len(windows), {}
     for s in sessions.values():
         if s.get("src") == "cloud":
             snap = sorted((p for p in (s.get("acus_snap") or [])
@@ -336,10 +364,17 @@ def drain_estimates(samples, sessions, cost_fn, from_day=None, to_day=None, hidd
                 _, usd = cost_fn(b["model"], u, u.get("long"))
                 if usd is not None:
                     local[i] += usd
+                else:
+                    unpriced[i] += 1
     used, delta = sum(local), sum(w[2] for w in windows)
     implied = used / delta if delta else None  # $ per 1% drain (the allowance assumption)
     tot = [sum(ds[i] for ds in dacu.values()) for i in range(len(windows))]
-    cal = [(windows[i][2], tot[i]) for i in range(len(windows)) if local[i] == 0 and tot[i] > 0]
+    # Calibration needs a drain that is 100% unexplained by local usage — a window
+    # with unpriced local requests can't certify that, so it must not calibrate
+    # (its drain might be local, not cloud; counting it as cloud inflates ppa
+    # and would bias the allowance value HIGH).
+    cal = [(windows[i][2], tot[i]) for i in range(len(windows))
+           if local[i] == 0 and unpriced[i] == 0 and tot[i] > 0]
     cal_acu = sum(t for _, t in cal)
     ppa = sum(d for d, _ in cal) / cal_acu if cal_acu > 0 else None
     cloud_pct_w = [min(windows[i][2], tot[i] * ppa) if ppa else 0.0 for i in range(len(windows))]
@@ -365,5 +400,6 @@ def drain_estimates(samples, sessions, cost_fn, from_day=None, to_day=None, hidd
     out.update(delta=delta, local_cost=used, pct_per_acu=ppa,
                cloud_pct=round(cloud_pct, 4), adjusted_delta=round(adjusted, 4),
                per_session=per_session, residual_usd=round(residual, 4),
+               unpriced_usage=sum(unpriced),
                method="empirical" if ppa else ("residual" if implied else None))
     return out

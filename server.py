@@ -207,7 +207,12 @@ def flatten(sessions):
     Quota columns show the account sample in effect at the segment's end."""
     drains = {}
     if any(s.get("src") == "cloud" for s in sessions.values()):
-        drains = cloud_sessions.drain_estimates(_quota_hist, sessions, cost)["per_session"]
+        # hidden=False matches the table's default (hidden sessions filtered out);
+        # a malformed cache must never take down /api/data
+        try:
+            drains = cloud_sessions.drain_estimates(_quota_hist, sessions, cost)["per_session"]
+        except Exception:
+            drains = {}
     rows = []
     for s in sessions.values():
         base = {k: s[k] for k in ("id", "src", "title", "workspace", "hidden")}
@@ -378,12 +383,15 @@ def allowance(samples, sessions, from_day=None, to_day=None, hidden=False):
         # Quota-% drops are account-wide while `used` only prices local requests.
         # Subtract the empirically-estimated cloud share so spend NOT attributable
         # to local usage can't dilute the allowance value; stays an estimate.
-        est = cloud_sessions.drain_estimates(ss, sessions, cost,
-                                             from_day=None, to_day=None, hidden=hidden)
-        cloud = {k: est[k] for k in ("pct_per_acu", "cloud_pct", "residual_usd", "method")}
-        cloud["sessions"] = len(est["per_session"])
-        if est["adjusted_delta"] < delta:
-            delta = est["adjusted_delta"]
+        try:
+            est = cloud_sessions.drain_estimates(ss, sessions, cost,
+                                                 from_day=None, to_day=None, hidden=hidden)
+            cloud = {k: est[k] for k in ("pct_per_acu", "cloud_pct", "residual_usd", "method")}
+            cloud["sessions"] = len(est["per_session"])
+            if est["adjusted_delta"] < delta:
+                delta = est["adjusted_delta"]
+        except Exception:
+            cloud = {"error": "attribution unavailable"}  # raw delta stands
     weekly = used * 100.0 / delta if delta else None
     return {"from": from_day, "to": to_day, "samples_in_range": len(ss),
             "windows": len(windows), "measured_hours": round(measured / 3600.0, 1),
