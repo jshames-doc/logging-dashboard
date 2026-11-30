@@ -181,6 +181,10 @@ td.num.in { color: var(--in); } td.num.out { color: var(--out); } td.num.ca { co
 .model { color: var(--ink); }
 .tag { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--bg); background: var(--ink-3); padding: 1px 5px; margin-left: 6px; }
 .tag.cont { background: var(--ca); }
+.st { font-size: 12px; }
+.st.done { color: var(--ca); } .st.run { color: var(--in); }
+.st.wait { color: var(--ink-2); } .st.bad { color: var(--out); }
+.spend .est { color: var(--ink-3); font-size: 11px; border-bottom: 1px dotted var(--ink-3); }
 .more {
   width: 100%; padding: 14px; border: 0; background: transparent;
   font: 400 12px var(--mono); color: var(--ink-2); cursor: pointer; text-align: center;

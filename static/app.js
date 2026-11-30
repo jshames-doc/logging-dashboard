@@ -3,6 +3,7 @@ const COLS = [
   ["created", "Started"], ["last_activity", "Last activity"], ["title", "Session"], ["workspace", "Workspace"],
   ["src", "Source"], ["model", "Model"], ["messages", "Msgs"], ["tps", "TPS"], ["ttft", "TTFT"], ["input", "Input"], ["output", "Output"],
   ["cached", "Cached"], ["price", "Est. cost"], ["hit", "Cache hit"],
+  ["status", "Status"], ["ondemand_usd", "Spend"], ["acus", "ACU"],
   ["quota_day", "Daily %"], ["quota_week", "Weekly %"],
 ];
 const savedArr = (key) => { try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -79,7 +80,7 @@ const hitPct = (r) => (r.input + r.cached ? (r.cached / (r.input + r.cached)) * 
 const CELLS = {
   created: (r) => `<td class="dt">${dt(r.created)}</td>`,
   last_activity: (r) => `<td class="dt">${dt(r.last_activity)}</td>`,
-  title: (r) => `<td class="sess"><div class="t">${esc(r.title || "Untitled")}${r.hidden ? '<span class="tag">hidden</span>' : ""}</div></td>`,
+  title: (r) => `<td class="sess"><div class="t">${esc(r.title || "Untitled")}${r.hidden ? `<span class="tag">${r.src === "cloud" ? "archived" : "hidden"}</span>` : ""}</div></td>`,
   workspace: (r) => `<td class="ws" title="${esc(r.workspace)}">${esc(base(r.workspace))}</td>`,
   src: (r) => `<td class="src">${esc(r.src || "—")}</td>`,
   model: (r) => {
@@ -98,6 +99,21 @@ const CELLS = {
   cached: (r) => `<td class="num ca">${fmt.format(r.cached)}</td>`,
   price: (r) => `<td class="num price" title="${esc(r.price_model || "no published rate")}">${r.price == null ? "—" : fmtPrice(r.price)}</td>`,
   hit: (r) => `<td class="num">${r.hit == null ? "—" : r.hit.toFixed(1) + "%"}</td>`,
+  status: (r) => {
+    const v = r.status === "suspended" && r.status_detail ? `${r.status}: ${r.status_detail}` : (r.status_detail || r.status);
+    if (!v) return `<td class="num">—</td>`;
+    const cls = /finish/.test(v) ? "done" : /error|fail|exceed|declin|quota|credit|expired/.test(v) ? "bad" : /wait|inactiv|request|suspend/.test(v) ? "wait" : "run";
+    return `<td class="stt" title="${esc(v)}"><span class="st ${cls}">${esc(v)}</span></td>`;
+  },
+  ondemand_usd: (r) => {
+    if (r.src !== "cloud") return `<td class="num">—</td>`;
+    const est = r.est_drain ? ` <span class="est" title="Estimated share of the account quota drop attributed to this session — not a bill">~${fmtPrice(r.est_drain)}</span>` : "";
+    const main = r.ondemand_usd == null ? `<span title="Not reported on this plan">—</span>`
+      : r.ondemand_usd === 0 ? `<span title="Fully within quota — no on-demand spend">$0</span>`
+      : `<span title="On-demand USD spend (excludes child sessions)">${fmtPrice(r.ondemand_usd)}</span>`;
+    return `<td class="num spend">${main}${est}</td>`;
+  },
+  acus: (r) => `<td class="num" title="ACUs consumed — priced per order form, no public $ rate">${r.acus == null ? "—" : fmt.format(r.acus)}</td>`,
   quota_day: (r) => `<td class="num" title="${esc(quotaTitle(r, "daily"))}">${r.quota_day == null ? "—" : r.quota_day + "%"}</td>`,
   quota_week: (r) => `<td class="num" title="${esc(quotaTitle(r, "weekly"))}">${r.quota_week == null ? "—" : r.quota_week + "%"}</td>`,
 };
@@ -290,10 +306,63 @@ function applyView() {
 
 let sessionOpener = null;
 
+const detail = (label, value, cls = "") => `<div class="${cls}"><dt>${label}</dt><dd>${value}</dd></div>`;
+const stat = (label, value, cls = "", title = "") =>
+  `<div class="session-stat ${cls}"${title ? ` title="${esc(title)}"` : ""}><div class="lbl">${label}</div><div class="val">${value}</div></div>`;
+
+function openSessionDetails(opener) {
+  sessionOpener = opener;
+  if (opener) opener.focus();
+  if (!$("session-details").open) $("session-details").showModal();
+}
+
+/* Cloud sessions have no token metrics, so the dialog swaps the model/token
+   stats for API-reported status, PRs, on-demand spend, ACUs and the ~est.
+   quota-drain attribution. */
+function showCloudSession(session, opener) {
+  const status = [session.status, session.status_detail].filter(Boolean).join(" · ") || "—";
+  const prs = (session.pull_requests || []).filter((p) => p && p.pr_url).map((p) =>
+    `<a href="${esc(p.pr_url)}" target="_blank" rel="noopener">${esc(p.pr_url.replace(/^https?:\/\//, ""))}</a>${p.pr_state ? ` <span class="tag">${esc(p.pr_state)}</span>` : ""}`);
+  $("session-title").textContent = session.title || "Untitled";
+  $("session-scope").textContent = "Devin Cloud session — status and spend reported by the v3 API; no token metrics exist, so usage can't be priced.";
+  $("session-meta").innerHTML = [
+    detail("Session ID", esc(session.id)),
+    detail("Status", esc(status)),
+    detail("Visibility", session.hidden ? "Archived" : "Visible"),
+    detail("Source", "cloud"),
+    detail("Created", dt(session.sess_created ?? session.created), "dt"),
+    detail("Last activity", dt(session.sess_last ?? session.last_activity), "dt"),
+    detail("Repository", esc(session.workspace || "—"), "wide"),
+    detail("Devin", session.url ? `<a href="${esc(session.url)}" target="_blank" rel="noopener">Open in app.devin.ai</a>` : "—"),
+    detail("Origin", esc(session.origin || "—")),
+    detail("Mode", esc(session.devin_mode || "—")),
+    ...(session.parent_session_id ? [detail("Parent session", esc(session.parent_session_id))] : []),
+    ...(prs.length ? [detail("Pull requests", prs.join("<br>"), "wide")] : []),
+  ].join("");
+  $("session-stats").innerHTML = [
+    stat("On-demand spend", session.ondemand_usd == null ? "—" : fmtPrice(session.ondemand_usd), "",
+         session.ondemand_usd == null ? "Not reported on this plan" : "USD overage excluding child sessions"),
+    stat("Est. quota drain", session.est_drain ? "~" + fmtPrice(session.est_drain) : "—", "",
+         "Share of the account quota drop attributed to this session — estimate, not a bill"),
+    stat("ACUs", session.acus == null ? "—" : fmt.format(session.acus), "ca",
+         "Agent Compute Units — priced per order form, no public $ rate"),
+    stat("Devin messages", session.num_devin_messages == null ? "—" : fmt.format(session.num_devin_messages)),
+    stat("User messages", session.num_user_messages == null ? "—" : fmt.format(session.num_user_messages)),
+    stat("Session size", esc(session.session_size || "—")),
+    stat("Daily quota", session.quota_day != null ? session.quota_day + "%" : "—", "", quotaTitle(session, "daily")),
+    stat("Weekly quota", session.quota_week != null ? session.quota_week + "%" : "—", "", quotaTitle(session, "weekly")),
+  ].join("");
+  $("session-breakdown").hidden = true;
+  $("session-token-note").hidden = true;
+  $("session-cost-note").textContent = "Cloud usage can't be priced — no token metrics are exposed by the API. On-demand spend is API-reported USD overage; ~est. drain is a quota-residual attribution and is never added to totals.";
+  openSessionDetails(opener);
+}
+
 function showSession(id, src = "", opener = null) {
   const models = state.rows.filter((r) => r.id === id && (r.src || "") === src).sort((a, b) => a.first - b.first);
   if (!models.length) return;
   const session = models[0];
+  if (session.src === "cloud") return showCloudSession(session, opener);
   const latest = models.reduce((a, b) => (b.last > a.last ? b : a), models[0]);
   const totals = models.reduce((a, r) => ({
     messages: a.messages + r.messages, input: a.input + r.input,
@@ -304,9 +373,9 @@ function showSession(id, src = "", opener = null) {
   }), { messages: 0, input: 0, output: 0, cached: 0, gen_ms: 0, tps_output: 0, ttft_sum: 0, ttft_n: 0, price: 0, priced: 0 });
   const hit = totals.input + totals.cached ? totals.cached / (totals.input + totals.cached) * 100 : 0;
   const unpriced = models.length - totals.priced;
-  const detail = (label, value, cls = "") => `<div class="${cls}"><dt>${label}</dt><dd>${value}</dd></div>`;
-  const stat = (label, value, cls = "", title = "") =>
-    `<div class="session-stat ${cls}"${title ? ` title="${esc(title)}"` : ""}><div class="lbl">${label}</div><div class="val">${value}</div></div>`;
+  $("session-breakdown").hidden = false;
+  $("session-token-note").hidden = false;
+  $("session-scope").textContent = "Full session usage across all models, regardless of table filters.";
   $("session-title").textContent = session.title || "Untitled";
   $("session-meta").innerHTML = [
     detail("Session ID", esc(session.id)),
@@ -344,9 +413,7 @@ function showSession(id, src = "", opener = null) {
     </tr>`).join("");
   $("session-cost-note").textContent = !totals.priced ? "No published rates for this session's models; cost is unavailable."
     : `${unpriced ? `Partial estimate: ${unpriced} model${unpriced === 1 ? "" : "s"} without published rates excluded. ` : ""}Estimated USD at configured model rates; not an invoice.`;
-  sessionOpener = opener;
-  if (opener) opener.focus();
-  if (!$("session-details").open) $("session-details").showModal();
+  openSessionDetails(opener);
 }
 
 $("rows").addEventListener("dblclick", (e) => {
@@ -473,6 +540,15 @@ function fillCols() {
 
 function setData(data) {
   state.quota = data.quota || null;
+  const cl = data.cloud, line = $("cloud-line");
+  if (cl && cl.enabled) {
+    line.hidden = false;
+    $("cloud-dot").className = "dot " + (cl.error ? "err" : "live");
+    $("cloud-text").textContent = cl.error ? "Cloud sync error"
+      : cl.last_sync ? `Cloud synced ${new Date(cl.last_sync * 1000).toLocaleTimeString()}` : "Cloud sync pending";
+    line.title = cl.error ? `Cloud sync error: ${cl.error}`
+      : cl.last_sync ? `Devin Cloud sessions synced ${new Date(cl.last_sync * 1000).toLocaleString()} · ${cl.sessions ?? "?"} sessions` : "";
+  } else line.hidden = true;
   if (data.runway) setRunway(data.runway);
   state.rows = data.rows.map((r) => ({ ...r, hit: hitPct(r) }));
   state.limit = 2000;
@@ -914,6 +990,10 @@ async function runAllowance() {
         ? "Not enough quota samples in this range — history accrues while the dashboard is open."
         : "No measurable weekly-quota drop within a known reset cycle in this range — widen the dates or wait for more usage.");
     if (d.unpriced) notes.push(`${d.unpriced} model${d.unpriced === 1 ? "" : "s"} without published rates excluded from cost.`);
+    if (d.cloud)
+      notes.push(d.cloud.cloud_pct
+        ? `Excluded ~${d.cloud.cloud_pct}% est. cloud-session drain from the weekly-% drop (${d.cloud.method} attribution over ${d.cloud.sessions} session${d.cloud.sessions === 1 ? "" : "s"}, ~${fmtPrice(d.cloud.residual_usd)} est.).`
+        : "Cloud-session quota drain can't be separated — no local-free sample window to calibrate %/ACU, so it stays in the weekly-% denominator.");
     notes.push(`Quota is account-wide: all models are costed${report.excluded.size ? " (the model filter doesn't apply)" : ""}, and usage outside these sessions still counts toward the %.`);
     const note = $("allowance-note");
     note.textContent = notes.join(" ");

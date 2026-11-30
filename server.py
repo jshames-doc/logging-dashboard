@@ -19,6 +19,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+import cloud_sessions
 import pricing
 from pricing import LONG_PROMPT_TOKENS, cost
 
@@ -201,16 +202,31 @@ def flatten(sessions):
     (created = model first, last_activity = model last) so a resumed session's earlier
     segments stay put instead of all jumping to the latest activity date. Session-level
     dates survive as sess_created/sess_last for the details dialog. Sessions without any
-    metrics get a single empty row. Quota columns show the account sample in effect at
-    the segment's end."""
+    metrics get a single empty row (cloud sessions use devin_mode as the model label and
+    keep price null — the API exposes no token metrics, so their usage can't be priced).
+    Quota columns show the account sample in effect at the segment's end."""
+    drains = {}
+    if any(s.get("src") == "cloud" for s in sessions.values()):
+        drains = cloud_sessions.drain_estimates(_quota_hist, sessions, cost)["per_session"]
     rows = []
     for s in sessions.values():
         base = {k: s[k] for k in ("id", "src", "title", "workspace", "hidden")}
         base.update(sess_created=s["created"], sess_last=s["last_activity"])
-        for m in s["models"] or [{"model": "—", "first": s["created"], "last": s["last_activity"],
-                                   "messages": 0, "input": 0, "output": 0, "cached": 0,
-                                   "cache_write": 0, "gen_ms": 0, "tps_output": 0, "ttft_sum": 0, "ttft_n": 0}]:
+        cloud = s.get("src") == "cloud"
+        if cloud:
+            base.update({k: s.get(k) for k in
+                         ("status", "status_detail", "pull_requests", "ondemand_usd", "acus",
+                          "url", "origin", "parent_session_id", "num_devin_messages",
+                          "num_user_messages", "session_size")})
+            base["est_drain"] = (drains.get(s["id"]) or {}).get("est_usd")
+        placeholder = {"model": (s.get("devin_mode") or "—") if cloud else "—",
+                       "first": s["created"], "last": s["last_activity"],
+                       "messages": 0, "input": 0, "output": 0, "cached": 0,
+                       "cache_write": 0, "gen_ms": 0, "tps_output": 0, "ttft_sum": 0, "ttft_n": 0}
+        for m in s["models"] or [placeholder]:
             seg = with_price(m)
+            if cloud:
+                seg["price"] = seg["price_model"] = None  # unpriceable: spend lives in ondemand_usd/est_drain
             qs = _sample_at(_quota_hist, seg["last"])
             rows.append({**base, **seg, "created": seg["first"], "last_activity": seg["last"],
                          "quota_day": qs[1] if qs else None, "quota_week": qs[2] if qs else None,
@@ -357,10 +373,21 @@ def allowance(samples, sessions, from_day=None, to_day=None, hidden=False):
                     used += usd
     measured = sum(t1 - t0 for t0, t1, _ in windows)
     delta = sum(w[2] for w in windows)
+    cloud = None
+    if windows and any(s.get("src") == "cloud" for s in sessions.values()):
+        # Quota-% drops are account-wide while `used` only prices local requests.
+        # Subtract the empirically-estimated cloud share so spend NOT attributable
+        # to local usage can't dilute the allowance value; stays an estimate.
+        est = cloud_sessions.drain_estimates(ss, sessions, cost,
+                                             from_day=None, to_day=None, hidden=hidden)
+        cloud = {k: est[k] for k in ("pct_per_acu", "cloud_pct", "residual_usd", "method")}
+        cloud["sessions"] = len(est["per_session"])
+        if est["adjusted_delta"] < delta:
+            delta = est["adjusted_delta"]
     weekly = used * 100.0 / delta if delta else None
     return {"from": from_day, "to": to_day, "samples_in_range": len(ss),
             "windows": len(windows), "measured_hours": round(measured / 3600.0, 1),
-            "weekly_delta": delta, "cost": used,
+            "weekly_delta": delta, "cost": used, "cloud": cloud,
             "weekly_usd": round(weekly, 2) if weekly is not None else None,
             "monthly_usd": round(weekly * 4.33, 2) if weekly is not None else None,
             "unpriced": len(unpriced), "generated": int(time.time())}
@@ -370,6 +397,12 @@ class State:
     def __init__(self):
         self.lock = threading.Lock()
         self.sessions = load_cache()
+        if cloud_sessions.configured():
+            # the cloud file is authoritative; sessions_cache may hold stale copies
+            self.sessions = {k: v for k, v in self.sessions.items() if not k.startswith("cloud:")}
+            self.sessions.update(cloud_sessions.entries())
+        else:
+            self.sessions = {k: v for k, v in self.sessions.items() if not k.startswith("cloud:")}
         self.status = {"running": False, "done": 0, "total": 0, "error": None, "updated": None}
 
     def refresh_async(self):
@@ -395,6 +428,12 @@ class State:
                     done = total = total + len(merged) - n0
                 finally:
                     conn.close()
+            try:
+                if cloud_sessions.configured():
+                    cloud_sessions.sync()  # TTL-gated; keeps last-good on error
+                    merged.update(cloud_sessions.entries())
+            except Exception:
+                pass  # cloud issues surface via cloud.error; never fail the local refresh
             self.sessions = merged
             save_cache(merged)
             self.status["updated"] = int(time.time())
@@ -827,7 +866,7 @@ class Handler(SimpleHTTPRequestHandler):
             dbs = " + ".join(str(p) for _, p in DB_SOURCES if p.exists())
             q = quota()  # fetch first so the fresh sample lands in history before rows are stamped
             return self._json({"status": STATE.status, "db": dbs, "version": APP_VERSION,
-                               "rows": flatten(STATE.sessions),
+                               "rows": flatten(STATE.sessions), "cloud": cloud_sessions.status(),
                                "quota": q, "runway": quota_runway(quota_data=q)})
         if self.path.startswith("/api/status"):
             return self._json(STATE.status)
@@ -887,6 +926,8 @@ def run_sample_only():
     redirect because the task runs under pythonw with no console. Never
     starts the server, touches sessions.db, or prints credentials."""
     data = quota()
+    if cloud_sessions.configured():
+        cloud_sessions.sync()  # also snapshots per-session ACUs for drain attribution
     if data.get("error"):
         line, out, rc = f"quota sample failed: {data['error']}", sys.stderr, 1
     else:
@@ -916,7 +957,7 @@ def run_sample_only():
 def main():
     if "--sample-only" in sys.argv:
         sys.exit(run_sample_only())
-    if not any(p.exists() for _, p in DB_SOURCES):
+    if not any(p.exists() for _, p in DB_SOURCES) and not cloud_sessions.configured():
         sys.exit("no sessions.db found (looked in "
                  + ", ".join(str(p) for _, p in DB_SOURCES)
                  + "; set SESSIONS_DB to override)")

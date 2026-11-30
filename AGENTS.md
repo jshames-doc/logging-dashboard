@@ -150,3 +150,34 @@
   `/api/data` and `/api/ping`, rendered by the `#runway` widget after the header (`setRunway`/`renderRunway`/`runwayCardHTML`
   in app.js; the ping response feeds it and a 30 s ticker advances countdowns against `runway.generated`, not the client
   clock).
+- Cloud sessions (`src: "cloud"`): `cloud_sessions.py` pulls Devin Cloud sessions via the v3 API as a third source.
+  Auth = PAT (`cog_…`) + org id (`org-…`) from Settings -> Devin API; configured by env `DEVIN_API_TOKEN` / `DEVIN_ORG_ID`
+  (optional `DEVIN_API_BASE`, default https://api.devin.ai) or gitignored `cloud_config.json` {token, org_id, api_base}
+  for run.bat users. Unconfigured -> source silently disabled and `cloud:` cache keys are stripped at startup.
+  One paginated call to `GET /v3/organizations/{org}/sessions/insights?first=200&after=…` yields everything (status,
+  PRs, on-demand USD, ACUs, message counts, session_size, devin_mode, url) — no per-session detail fetches. Retries
+  429/5xx honoring Retry-After. `sync()` is TTL-gated (`SYNC_TTL`=300, runs inside `State._refresh` and
+  `--sample-only`); a failed fetch keeps last-good sessions and records `cloud.error`. Persists to
+  `.cache/cloud_sessions.json` under the same lock discipline as quota_history (`cloud_sessions.lock`, tmp+replace);
+  entries keyed `cloud:{session_id}`.
+- The v3 API has NO token metrics for cloud sessions, so their cost can never be priced: normalized entries keep
+  `models`/`daily` empty (one placeholder row per session in flatten, Model column = `devin_mode`; absent from
+  reports and the allowance's local cost) and `flatten` forces `price`/`price_model` to null — never a fake $0.
+  `is_archived` -> `hidden` (existing toggle filters archived rows); `workspace` = `owner/repo` from
+  `pull_requests[].pr_url`. `ondemand_usd` = USD overage excluding child sessions, populated on Teams plans only —
+  omitted elsewhere renders "—", $0 renders "within quota"; `acus` is its own unit (no public $/ACU rate).
+  `acus_snap` keeps [t, cumulative ACUs] per session (appended only on change, capped 240) for drain attribution.
+- Quota-drain attribution (`cloud_sessions.drain_estimates`): mirrors `allowance()`'s sample-window rules. An
+  empirical %/ACU rate is calibrated from windows with zero local cost; `cloud_pct` (ΣΔACU × rate, capped at each
+  window's drop) is then subtracted from the allowance's weekly-% delta — `allowance()` uses `adjusted_delta` so
+  spend NOT attributable to local usage can't dilute `weekly_usd` (numerator stays local-priced cost only). The
+  `cloud` block on `/api/allowance` reports pct_per_acu/cloud_pct/residual_usd/method so the UI can note the
+  exclusion; when no local-free window exists to calibrate, the denominator is left untouched and the note says why.
+  Per-session `est_drain` = ΔACU × %/ACU × implied $/% (empirical) or each window's unexplained residual split
+  ∝ ΔACU (fallback). Always rendered `~$est.`, never merged into dollar totals. Archived cloud sessions still count
+  toward ΔACU (their drain is real); local cost follows the `hidden` flag.
+- UI: Status / Spend (`ondemand_usd` + `~est.` drain) / ACU columns default-visible (COLS/CELLS + `<th data-k>`,
+  opt-out via Columns picker); local rows render "—". Second `#cloud-line` in the header shows cloud sync state
+  (green synced / red error) only when enabled. The session-details dialog branches for `src === "cloud"`
+  (`showCloudSession`): status/status_detail, PR links, app.devin.ai url, origin, devin_mode, message counts,
+  session_size, ACUs, on-demand spend, est. drain — the model/token breakdown table and token footnote hide.

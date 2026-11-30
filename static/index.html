@@ -19,6 +19,7 @@
     </div>
     <div class="sync">
       <div class="sync-line"><span class="dot" id="sync-dot"></span><span id="sync-text">Connecting…</span></div>
+      <div class="sync-line" id="cloud-line" hidden><span class="dot" id="cloud-dot"></span><span id="cloud-text"></span></div>
       <div class="progress"><div class="progress-fill" id="progress"></div></div>
       <div class="actions">
         <button id="prices-btn" class="btn ghost" title="Show per-model API prices">$ Prices</button>
@@ -74,7 +75,7 @@
     <div class="session-body">
       <dl class="session-meta" id="session-meta"></dl>
       <div class="session-stats" id="session-stats"></div>
-      <div class="session-breakdown">
+      <div class="session-breakdown" id="session-breakdown">
         <h3>Model <em>breakdown</em></h3>
         <div class="session-table">
           <table>
@@ -100,7 +101,7 @@
     </div>
     <div class="prices-foot">
       <p id="session-cost-note"></p>
-      <p>*Cache write is included in Input. Cached = cache read. Responses are deduplicated across forks. TPS = output tokens ÷ generation time. TTFT = avg time to first token. Quota = account quota remaining at the session's last activity.</p>
+      <p id="session-token-note">*Cache write is included in Input. Cached = cache read. Responses are deduplicated across forks. TPS = output tokens ÷ generation time. TTFT = avg time to first token. Quota = account quota remaining at the session's last activity.</p>
     </div>
   </dialog>
 
@@ -214,6 +215,9 @@
           <th data-k="cached" class="num">Cached</th>
           <th data-k="price" class="num">Est. cost</th>
           <th data-k="hit" class="num" title="cached ÷ (input + cached)">Cache hit</th>
+          <th data-k="status" title="Cloud session status (status_detail)">Status</th>
+          <th data-k="ondemand_usd" class="num" title="Cloud on-demand USD spend reported by the API; ~est. adds the quota-drain estimate">Spend</th>
+          <th data-k="acus" class="num" title="ACUs consumed (Agent Compute Units — no public $ rate)">ACU</th>
           <th data-k="quota_day" class="num" title="Daily quota remaining at this listing's last activity">Daily %</th>
           <th data-k="quota_week" class="num" title="Weekly quota remaining at this listing's last activity">Weekly %</th>
         </tr>

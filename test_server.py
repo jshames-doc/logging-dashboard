@@ -12,6 +12,9 @@ from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
+import urllib.error
+
+import cloud_sessions
 import server
 import pricing
 
@@ -357,13 +360,13 @@ assert.equal(element("f-cols-label").textContent, "Columns");
 element("f-cols-options").listeners.change({ target: { type: "checkbox", value: "model", checked: false } });
 assert.ok(!element("rows").innerHTML.includes('class="model"'));
 assert.ok(element("rows").innerHTML.includes('class="ws"'));
-assert.equal(element("f-cols-label").textContent, "15 of 16 columns");
+assert.equal(element("f-cols-label").textContent, "18 of 19 columns");
 const target = { type: "checkbox", value: "hit", checked: false };
-for (const k of ["created", "last_activity", "title", "workspace", "src", "messages", "input", "output", "tps", "ttft", "cached", "price", "quota_day", "quota_week"])
+for (const k of ["created", "last_activity", "title", "workspace", "src", "messages", "input", "output", "tps", "ttft", "cached", "price", "status", "ondemand_usd", "acus", "quota_day", "quota_week"])
   element("f-cols-options").listeners.change({ target: { type: "checkbox", value: k, checked: false } });
 element("f-cols-options").listeners.change({ target });
 assert.equal(target.checked, true);  // last visible column can't be hidden
-assert.equal(vm.runInContext("state.hiddenCols.size", context), 15);
+assert.equal(vm.runInContext("state.hiddenCols.size", context), 18);
 element("f-cols-all").listeners.click();
 assert.equal(element("f-cols-label").textContent, "Columns");
 assert.ok(element("rows").innerHTML.includes('class="model"'));
@@ -1887,6 +1890,9 @@ class SamplerTest(unittest.TestCase):
         old = server.QUOTA_HISTORY_PATH
         server.QUOTA_HISTORY_PATH = Path(self.tmp.name) / "h.json"
         self.addCleanup(setattr, server, "QUOTA_HISTORY_PATH", old)
+        sync_p = mock.patch.object(cloud_sessions, "sync", return_value={"enabled": False})
+        sync_p.start()
+        self.addCleanup(sync_p.stop)
 
     def test_sample_only_success_logs_line(self):
         data = {"plan": "Pro", "fetched": 1760000000, "daily": 62, "weekly": 41,
@@ -2066,6 +2072,230 @@ class AllowanceTest(unittest.TestCase):
         r = server.allowance([], self._sessions(self._bucket()))
         self.assertIsNone(r["weekly_usd"])
         self.assertEqual(r["samples_in_range"], 0)
+
+
+class CloudSessionsTest(unittest.TestCase):
+    ITEM = {"session_id": "devin-abc", "title": "Fix the thing", "status": "running",
+            "status_detail": "working", "created_at": 1000, "updated_at": 2000,
+            "is_archived": False, "on_demand_usage": 1.25, "acus_consumed": 12.5,
+            "num_devin_messages": 30, "num_user_messages": 4, "session_size": "m",
+            "devin_mode": "swe-2-high", "url": "https://app.devin.ai/sessions/devin-abc",
+            "origin": "webapp", "parent_session_id": None,
+            "pull_requests": [{"pr_url": "https://github.com/acme/widgets/pull/3", "pr_state": "open"}]}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.cache = Path(self.tmp.name) / "cloud.json"
+        self._mem = dict(cloud_sessions._mem)
+        cloud_sessions._mem.update(sessions=None, last_sync=None, error=None, last_attempt=0.0)
+        self.addCleanup(cloud_sessions._mem.update, self._mem)
+        env = {"DEVIN_API_TOKEN": "cog_test", "DEVIN_ORG_ID": "org-1"}
+        patcher = mock.patch.dict(os.environ, env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        # the repo's own cloud_config.json (if any) must not leak into tests;
+        # keep the real function for the file-fallback test below
+        self._real_file_config = cloud_sessions._file_config
+        fcp = mock.patch.object(cloud_sessions, "_file_config", return_value={})
+        fcp.start()
+        self.addCleanup(fcp.stop)
+
+    def _http(self, payload):
+        resp = mock.MagicMock()
+        resp.__enter__.return_value.read.return_value = json.dumps(payload).encode()
+        return resp
+
+    def test_config_from_env_and_file(self):
+        self.assertEqual(cloud_sessions.config()[:2], ("cog_test", "org-1"))
+        self.assertEqual(cloud_sessions.config()[2], cloud_sessions.DEFAULT_API_BASE)
+        cfg_path = Path(self.tmp.name) / "cfg.json"
+        cfg_path.write_text(json.dumps({"token": "cog_file", "org_id": "org-9", "api_base": "https://x/"}))
+        self.assertEqual(self._real_file_config(cfg_path)["token"], "cog_file")
+        with mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.object(cloud_sessions, "_file_config", return_value=self._real_file_config(cfg_path)):
+            self.assertEqual(cloud_sessions.config(), ("cog_file", "org-9", "https://x"))
+
+    def test_disabled_when_unconfigured(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(cloud_sessions.configured())
+            self.assertFalse(cloud_sessions.status()["enabled"])
+
+    def test_normalize_shape_and_fields(self):
+        e = cloud_sessions.normalize(self.ITEM, now=5000)
+        for k in ("id", "src", "title", "workspace", "created", "last_activity",
+                  "hidden", "models", "daily"):
+            self.assertIn(k, e)
+        self.assertEqual((e["id"], e["src"], e["workspace"]), ("devin-abc", "cloud", "acme/widgets"))
+        self.assertEqual((e["created"], e["last_activity"]), (1000, 2000))
+        self.assertEqual((e["models"], e["daily"]), ([], []))
+        self.assertEqual(e["ondemand_usd"], 1.25)
+        self.assertEqual(e["acus"], 12.5)
+        self.assertEqual(e["acus_snap"], [[5000, 12.5]])
+        self.assertEqual(e["devin_mode"], "swe-2-high")
+
+    def test_normalize_omitted_on_demand_stays_null(self):
+        item = {k: v for k, v in self.ITEM.items() if k != "on_demand_usage"}
+        self.assertIsNone(cloud_sessions.normalize(item, now=1)["ondemand_usd"])
+        item["on_demand_usage"] = 0
+        self.assertEqual(cloud_sessions.normalize(item, now=1)["ondemand_usd"], 0.0)
+
+    def test_workspace_derivation(self):
+        self.assertEqual(cloud_sessions._repo([{"pr_url": "https://github.com/o/r/pull/1"}]), "o/r")
+        self.assertEqual(cloud_sessions._repo([{"pr_url": "https://github.com/o/r.git/pull/1"}]), "o/r")
+        self.assertEqual(cloud_sessions._repo([]), "")
+        self.assertEqual(cloud_sessions._repo([{"pr_url": "https://gitlab.com/o/r"}]), "")
+
+    def test_acus_snap_history_accumulates(self):
+        e = cloud_sessions.normalize(self.ITEM, now=100)
+        e2 = cloud_sessions.normalize(self.ITEM, e, now=200)      # unchanged: no new point
+        self.assertEqual(e2["acus_snap"], [[100, 12.5]])
+        e3 = cloud_sessions.normalize({**self.ITEM, "acus_consumed": 20}, e2, now=300)
+        self.assertEqual(e3["acus_snap"], [[100, 12.5], [300, 20.0]])
+
+    def test_fetch_follows_cursor_pagination(self):
+        pages = [{"items": [self.ITEM], "has_next_page": True, "end_cursor": "cur1"},
+                 {"items": [{"session_id": "devin-xyz"}], "has_next_page": False}]
+        with mock.patch.object(cloud_sessions, "_http_get", side_effect=pages) as g:
+            items = cloud_sessions.fetch_insights(("tok", "org-1", "https://api.test"))
+        self.assertEqual(len(items), 2)
+        self.assertEqual(g.call_count, 2)
+        self.assertIn("after=cur1", g.call_args_list[1][0][0])
+        self.assertIn("organizations/org-1/sessions/insights?first=200", g.call_args_list[0][0][0])
+
+    def test_http_get_retries_on_429(self):
+        err = urllib.error.HTTPError("https://x", 429, "rate", {"Retry-After": "0"}, None)
+        with mock.patch("urllib.request.urlopen",
+                        side_effect=[err, self._http({"items": []})]) as uo, \
+             mock.patch.object(cloud_sessions.time, "sleep"):
+            self.assertEqual(cloud_sessions._http_get("https://x", "tok"), {"items": []})
+        self.assertEqual(uo.call_count, 2)
+        req = uo.call_args_list[0][0][0]
+        self.assertEqual(req.headers["Authorization"], "Bearer tok")
+
+    def test_sync_persists_and_ttl_gates(self):
+        with mock.patch.object(cloud_sessions, "fetch_insights", return_value=[self.ITEM]) as fi:
+            st = cloud_sessions.sync(path=self.cache, force=True)
+            self.assertTrue(st["enabled"])
+            self.assertIsNone(st["error"])
+            self.assertEqual(len(cloud_sessions.entries(path=self.cache)), 1)
+            cloud_sessions.sync(path=self.cache)  # inside TTL: no refetch
+            self.assertEqual(fi.call_count, 1)
+        data = json.loads(self.cache.read_text())
+        self.assertIn("devin-abc", data["sessions"])
+        self.assertEqual(data["sessions"]["devin-abc"]["src"], "cloud")
+
+    def test_sync_failure_keeps_last_good_and_records_error(self):
+        with mock.patch.object(cloud_sessions, "fetch_insights", return_value=[self.ITEM]):
+            cloud_sessions.sync(path=self.cache, force=True)
+        with mock.patch.object(cloud_sessions, "fetch_insights", side_effect=RuntimeError("boom")):
+            st = cloud_sessions.sync(path=self.cache, force=True)
+        self.assertEqual(st["error"], "boom")
+        self.assertEqual(st["sessions"], 1)  # last-good entries survive
+        self.assertIn("cloud:devin-abc", cloud_sessions.entries(path=self.cache))
+
+    def test_flatten_passthrough_and_null_price(self):
+        entry = cloud_sessions.normalize(self.ITEM, now=100)
+        row = server.flatten({"cloud:devin-abc": entry})[0]
+        self.assertEqual(row["src"], "cloud")
+        self.assertEqual(row["model"], "swe-2-high")
+        self.assertIsNone(row["price"])           # unpriceable: never $0
+        self.assertIsNone(row["price_model"])
+        self.assertEqual(row["status"], "running")
+        self.assertEqual(row["ondemand_usd"], 1.25)
+        self.assertEqual(row["acus"], 12.5)
+        self.assertEqual(row["url"], self.ITEM["url"])
+
+    def test_cloud_entries_absent_from_report(self):
+        entry = cloud_sessions.normalize(self.ITEM, now=100)
+        r = server.report({"cloud:devin-abc": entry}, group="model")
+        self.assertEqual(r["rows"], [])
+
+    def _cloud_entry(self, sid, snaps):
+        e = {"id": sid, "src": "cloud", "title": "", "workspace": "", "created": 0,
+             "last_activity": 0, "hidden": False, "models": [], "daily": [],
+             "acus_snap": snaps}
+        return e
+
+    def test_acu_at_step_function(self):
+        snap = [[100, 5.0], [300, 9.0]]
+        self.assertEqual(cloud_sessions._acu_at(snap, 50), 5.0)   # earliest known
+        self.assertEqual(cloud_sessions._acu_at(snap, 100), 5.0)
+        self.assertEqual(cloud_sessions._acu_at(snap, 299), 5.0)
+        self.assertEqual(cloud_sessions._acu_at(snap, 300), 9.0)
+
+    def test_drain_estimates_empirical(self):
+        # window A (1000->2000): cloud-only, drop 5% over 10 ΔACU -> 0.5 %/ACU
+        # window B (2000->3000): drop 10%, cloud 10 ΔACU + $1 local cost
+        samples = [(1000, 90, 90, None, 99999), (2000, 90, 85, None, 99999),
+                   (3000, 90, 75, None, 99999)]
+        usage = {"at": 2500, "input": 1, "output": 1, "cache_write": 0, "cache_read": 0}
+        sessions = {
+            "cli:s": {"id": "s", "src": "cli", "title": "", "workspace": "", "created": 0,
+                      "last_activity": 0, "hidden": False, "models": [],
+                      "daily": [{"day": "2026-01-01", "model": "m", "usage": [usage]}]},
+            "cloud:c1": self._cloud_entry("c1", [[1200, 5.0], [1800, 15.0], [2600, 25.0]]),
+        }
+        est = cloud_sessions.drain_estimates(samples, sessions,
+                                             lambda m, u, l=None: ("m", 1.0))
+        self.assertAlmostEqual(est["pct_per_acu"], 0.5)
+        self.assertAlmostEqual(est["cloud_pct"], 10.0)      # 5% in A + 5% in B
+        self.assertAlmostEqual(est["adjusted_delta"], 5.0)  # 15 - 10
+        self.assertEqual(est["method"], "empirical")
+        per = est["per_session"]["c1"]
+        self.assertAlmostEqual(per["dacu"], 20.0)
+        self.assertAlmostEqual(per["pct"], 10.0)
+        self.assertAlmostEqual(per["est_usd"], 2.0)         # 10% × ($1 / 5%)
+
+    def test_drain_estimates_residual_fallback(self):
+        # two windows, different local-cost density; no cloud-only window means
+        # pct_per_acu stays None and each window's unexplained residual
+        # (drop × implied$/% − local cost) is split across cloud ΔACU
+        samples = [(1000, 90, 90, None, 99999), (2000, 90, 80, None, 99999),
+                   (3000, 90, 70, None, 99999)]
+        usage_a = {"at": 1500, "input": 1, "output": 1, "cache_write": 0, "cache_read": 0}
+        usage_b = {"at": 2500, "input": 9, "output": 1, "cache_write": 0, "cache_read": 0}
+        sessions = {
+            "cli:s": {"id": "s", "src": "cli", "title": "", "workspace": "", "created": 0,
+                      "last_activity": 0, "hidden": False, "models": [],
+                      "daily": [{"day": "2026-01-01", "model": "m", "usage": [usage_a, usage_b]}]},
+            "cloud:c1": self._cloud_entry("c1", [[0, 0.0], [1500, 6.0], [2500, 9.0]]),
+            "cloud:c2": self._cloud_entry("c2", [[0, 0.0], [1500, 4.0], [2500, 4.0]]),
+        }
+        est = cloud_sessions.drain_estimates(samples, sessions,
+                                             lambda m, u, l=None: ("m", u["input"]))
+        self.assertIsNone(est["pct_per_acu"])   # both windows have local cost
+        self.assertEqual(est["cloud_pct"], 0.0)
+        self.assertEqual(est["adjusted_delta"], 20.0)
+        self.assertEqual(est["method"], "residual")
+        # implied $/% = ($1+$9)/20% = 0.5; window A residual = 10×0.5 − 1 = $4,
+        # split 6:4 -> c1 $2.40, c2 $1.60; window B residual = 10×0.5 − 9 < 0 -> 0
+        self.assertAlmostEqual(est["per_session"]["c1"]["est_usd"], 2.4)
+        self.assertAlmostEqual(est["per_session"]["c2"]["est_usd"], 1.6)
+        self.assertAlmostEqual(est["residual_usd"], 4.0)
+
+    def test_drain_estimates_no_windows(self):
+        est = cloud_sessions.drain_estimates([], {"cloud:c1": self._cloud_entry("c1", [[1, 5]])},
+                                             lambda m, u, l=None: (None, None))
+        self.assertEqual(est["windows"], 0)
+        self.assertEqual(est["per_session"], {})
+
+    def test_allowance_excludes_cloud_drain(self):
+        d0, d1, d2, reset = 1000, 2000, 3000, 99999
+        samples = [(d0, 90, 90, None, reset), (d1, 90, 85, None, reset),
+                   (d2, 90, 75, None, reset)]
+        usage = {"at": 2500, "input": 1, "output": 1, "cache_write": 0, "cache_read": 0}
+        local = {"cli:s": {"id": "s", "src": "cli", "title": "", "workspace": "", "created": 0,
+                           "last_activity": 0, "hidden": False, "models": [],
+                           "daily": [{"day": "2026-01-01", "model": "m", "usage": [usage]}]}}
+        cloud = {"cloud:c1": self._cloud_entry("c1", [[1200, 5.0], [1800, 15.0], [2600, 25.0]])}
+        with mock.patch.object(server, "cost", return_value=("m", 1.0)):
+            plain = server.allowance(samples, local)
+            mixed = server.allowance(samples, {**local, **cloud})
+        self.assertEqual(plain["weekly_usd"], round(1.0 * 100 / 15, 2))  # unseparated: biased low
+        self.assertEqual(mixed["weekly_usd"], 20.0)                       # 10% est. cloud drain excluded
+        self.assertEqual(mixed["cloud"]["cloud_pct"], 10.0)
+        self.assertEqual(mixed["cloud"]["method"], "empirical")
 
 
 if __name__ == "__main__":
