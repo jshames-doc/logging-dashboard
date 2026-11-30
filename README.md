@@ -1,11 +1,13 @@
 # Session Ledger
 
-A local, read-only dashboard for token usage across your Devin IDE sessions.
+A local, read-only dashboard for token usage across your Devin sessions.
 It reads the Devin `sessions.db` files directly from your machine — both the
 CLI's (`%APPDATA%\devin\cli`) and the IDE's (`%APPDATA%\devin\cli-next`) when
 present — aggregates token metrics per session and model, estimates cost at
 published rates, and serves a single-page dashboard on `127.0.0.1`.
-Your session data never leaves your machine.
+It can also list your **Devin Cloud** sessions (the ones started from
+app.devin.ai, automations, etc.) as a third source, if you give it a personal
+access token — see below. Your session data never leaves your machine.
 
 ![Session Ledger dashboard](screenshot.png)
 
@@ -54,10 +56,11 @@ It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
 - Forked branches duplicate assistant responses; they're deduplicated by `request_id`.
 - Filter by search text, model (multi-select), workspace, and date range.
   Toggle "Show hidden" to include hidden sessions. Click column headers to sort.
-  The **Source** column shows which database a session came from (`cli` vs
-  `cli-next`); hide it via the Columns picker. Drag rows in the Columns picker
-  to reorder columns, and drag a header's right edge to resize it; order and
-  widths persist locally (Reset order & widths restores the defaults).
+  The **Source** column shows where a session came from (`cli` vs
+  `cli-next` vs `cloud`); hide it via the Columns picker. Drag rows in the
+  Columns picker to reorder columns, and drag a header's right edge to
+  resize it — column order and widths persist locally (Reset order & widths
+  restores the defaults).
 - Filter/sort state is kept in the URL hash, so a filtered view survives
   reloads and can be bookmarked.
 - **Daily % / Weekly %** show the account quota remaining at each session's
@@ -82,11 +85,54 @@ It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
   exportable to CSV. **Allowance value** estimates the weekly/monthly dollar
   value of your quota from drops between consecutive quota samples. It always
   costs every model (the model filter doesn't apply), since quota is account-wide.
+  When cloud sessions are configured, the portion of the drop attributable to
+  cloud usage is estimated and excluded — the result reflects what your local
+  usage would have drained.
 - Token and cost figures come straight from `sessions.db`, so they're accurate
   regardless of when you run the dashboard. The **Allowance value** estimate is
   different: quota is only sampled while the dashboard is open, so for the most
   accurate result keep it running during Devin coding sessions — or register
   the background sampler below so history accrues around the clock.
+
+## Devin Cloud sessions (optional)
+
+The dashboard can also list sessions that ran in Devin Cloud rather than in
+your local IDE — ones started from app.devin.ai, automations, the mobile app,
+and so on. These live on Devin's servers, not in `sessions.db`, so they're
+fetched over the [Devin API](https://docs.devin.ai/api-reference/v3) using a
+personal access token (PAT).
+
+To enable it, create `cloud_config.json` next to `server.py`:
+
+```json
+{
+  "token": "cog_…",
+  "org_id": "org-…"
+}
+```
+
+Both values come from **app.devin.ai → Settings → Devin API** — generate a
+PAT on the PATs tab and copy your organization ID. The file is gitignored.
+Environment variables (`DEVIN_API_TOKEN`, `DEVIN_ORG_ID`, optional
+`DEVIN_API_BASE`) also work and take precedence over the file.
+
+What you get:
+
+- Cloud sessions appear as rows with Source `cloud`. A "Cloud synced" status
+  line under the header mirrors the main sync dot — a fetch failure leaves
+  the last-good data in place and marks the line red.
+- Fetching is throttled to at most once per 5 minutes and results are cached
+  in `.cache/cloud_sessions.json`, so the dashboard works through API outages.
+- Cloud rows show **Status** (running / suspended / finished, plus the
+  suspend reason), **Spend** (`on_demand_usage`, when your plan reports it —
+  Teams plans only), and **ACU** consumed. Devin doesn't publish enough data
+  to compute a token cost for cloud sessions, so their Cost is `—`, never a
+  fake `$0`.
+- The details dialog shows the session's app.devin.ai link, PR links, origin,
+  mode, message counts, and a `~$est.` quota-drain estimate where quota
+  history allows it.
+- Fetch failures never break the dashboard — the local sources behave exactly
+  as before, and with no config at all the feature stays fully inert.
 
 ## Background quota sampling (optional)
 
@@ -121,6 +167,8 @@ stored in this repository.
 | `SESSIONS_DB`    | `%APPDATA%\devin\cli\sessions.db` and `...\cli-next\…`     | Database paths (`os.pathsep`-joined) |
 | `DASHBOARD_PORT` | `8765`                                                     | Port to listen on                    |
 | `DASHBOARD_APP`  | installed "Session Ledger" web app, else browser           | App/browser to open; `browser` forces a browser tab |
+| `DEVIN_API_TOKEN` / `DEVIN_ORG_ID` | unset (cloud sync off)          | Devin Cloud PAT + org ID; `cloud_config.json` also works |
+| `DEVIN_API_BASE` | `https://api.devin.ai`                                      | API endpoint override               |
 
 Each configured database that exists is scanned; sessions are tagged with a
 **Source** label taken from the database's parent folder. Aggregates are cached
@@ -168,6 +216,8 @@ Uses a mocked DOM via Node.js for the front-end logic tests; no browser needed.
 
 ```
 server.py            HTTP server + sqlite aggregation + cache
+cloud_sessions.py    Devin Cloud v3 API sync (optional PAT source)
+cloud_config.json    Your PAT + org ID (gitignored, you create it)
 pricing.py           Rate lookup, model-slug resolution, hot-reload
 pricing_data.json    Published rates (written by update_prices.py)
 pricing_manual.json  Hand-entered rates (never auto-overwritten)
@@ -178,7 +228,7 @@ sample_quota.bat / register_sampler.bat / unregister_sampler.bat   Quota sampler
 test_server.py       Unit tests
 quota-runway-build-spec.md   Design spec for quota runway projections
 screenshot.png       Dashboard screenshot used above
-.cache/              Generated at runtime: sessions_cache.json, quota_history.json, sampler.log
+.cache/              Generated at runtime: sessions_cache.json, quota_history.json, cloud_sessions.json, sampler.log
 ```
 
 ## Privacy
@@ -190,7 +240,10 @@ columns and runway, using the API key in
 `%APPDATA%\devin\credentials.toml` — the key is sent only to Devin's own API
 and never leaves the server otherwise. The only other outbound calls are
 `update_prices.py` fetching the public pricing page and the account's
-model-catalog RPC. Your session data stays
+model-catalog RPC — plus, only if you configure a PAT, `cloud_sessions.py`
+fetching your own session list from `api.devin.ai` (the PAT is sent to that
+API for authentication, same as the quota API key, and stays in the gitignored
+`cloud_config.json` or your environment). Your session data stays
 in `%APPDATA%` and is never copied into this repo.
 
 ## License
