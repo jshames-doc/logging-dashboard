@@ -2,7 +2,7 @@
  "source": "GetCliModelConfigs + https://docs.devin.ai/desktop/models",
  "tier": "Live",
  "fallback_tier": "Devin Enterprise",
- "fetched": "2026-12-01",
+ "fetched": "2026-12-02",
  "models": [
   {
    "uid": "adaptive",
@@ -16,22 +16,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -47,22 +47,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -78,22 +78,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -109,22 +109,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -140,22 +140,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -171,22 +171,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -202,22 +202,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -233,22 +233,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -264,22 +264,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -295,22 +295,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -326,22 +326,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -357,22 +357,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -388,22 +388,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -419,22 +419,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -450,22 +450,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -481,22 +481,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -512,22 +512,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -543,22 +543,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -574,22 +574,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -605,22 +605,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -636,22 +636,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -698,22 +698,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -729,22 +729,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -760,22 +760,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -791,22 +791,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -822,22 +822,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -915,22 +915,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -946,22 +946,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -977,22 +977,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1008,22 +1008,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1039,22 +1039,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1070,22 +1070,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1101,22 +1101,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1132,22 +1132,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1163,22 +1163,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1194,22 +1194,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1225,22 +1225,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1256,22 +1256,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1287,22 +1287,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1318,22 +1318,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1349,22 +1349,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1380,22 +1380,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1411,22 +1411,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1442,22 +1442,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1473,22 +1473,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1504,22 +1504,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1535,22 +1535,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1566,22 +1566,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1597,22 +1597,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1628,22 +1628,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1659,22 +1659,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1690,22 +1690,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1721,22 +1721,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1752,22 +1752,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1783,22 +1783,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1814,22 +1814,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1845,22 +1845,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1876,22 +1876,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1907,22 +1907,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1938,22 +1938,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -1969,22 +1969,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2000,22 +2000,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2031,22 +2031,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2062,22 +2062,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2093,22 +2093,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2124,22 +2124,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2155,22 +2155,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2186,22 +2186,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2217,22 +2217,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2248,22 +2248,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2279,22 +2279,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2310,22 +2310,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2341,22 +2341,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2372,22 +2372,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2403,22 +2403,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2434,22 +2434,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2465,22 +2465,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2496,22 +2496,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2527,22 +2527,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2558,22 +2558,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2620,22 +2620,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2651,22 +2651,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2713,146 +2713,146 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
   {
    "uid": "deepseek-v4-1-flash-1017-high",
    "label": "DeepSeek V4.1 Flash High",
-   "input": 0.22,
-   "output": 0.66,
+   "input": 0.3,
+   "output": 1.2,
    "cache_write": 0.0,
-   "cache_read": 0.007,
+   "cache_read": 0.006,
    "tier": "Live",
    "rate_sources": {
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
   {
    "uid": "deepseek-v4-1-flash-1017-low",
    "label": "DeepSeek V4.1 Flash Low",
-   "input": 0.22,
-   "output": 0.66,
+   "input": 0.3,
+   "output": 1.2,
    "cache_write": 0.0,
-   "cache_read": 0.007,
+   "cache_read": 0.006,
    "tier": "Live",
    "rate_sources": {
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
   {
    "uid": "deepseek-v4-1-flash-1017-max",
    "label": "DeepSeek V4.1 Flash Max",
-   "input": 0.22,
-   "output": 0.66,
+   "input": 0.3,
+   "output": 1.2,
    "cache_write": 0.0,
-   "cache_read": 0.007,
+   "cache_read": 0.006,
    "tier": "Live",
    "rate_sources": {
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
   {
    "uid": "deepseek-v4-1-flash-1017-none",
    "label": "DeepSeek V4.1 Flash None",
-   "input": 0.22,
-   "output": 0.66,
+   "input": 0.3,
+   "output": 1.2,
    "cache_write": 0.0,
-   "cache_read": 0.007,
+   "cache_read": 0.006,
    "tier": "Live",
    "rate_sources": {
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2868,22 +2868,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -2899,22 +2899,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3147,22 +3147,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3178,22 +3178,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3209,22 +3209,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3240,22 +3240,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3271,22 +3271,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3302,22 +3302,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3333,22 +3333,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3364,22 +3364,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3395,22 +3395,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3426,22 +3426,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3457,22 +3457,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3488,22 +3488,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3519,22 +3519,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3550,22 +3550,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3581,22 +3581,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3612,22 +3612,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3643,22 +3643,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3709,17 +3709,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3739,17 +3739,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3769,17 +3769,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3833,17 +3833,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3863,17 +3863,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3893,17 +3893,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3923,17 +3923,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -3953,22 +3953,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -3984,22 +3984,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4015,22 +4015,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4046,22 +4046,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4077,22 +4077,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4108,22 +4108,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4139,22 +4139,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4170,22 +4170,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4201,22 +4201,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4232,22 +4232,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4263,22 +4263,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4294,22 +4294,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4325,22 +4325,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4356,22 +4356,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4387,22 +4387,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -4418,22 +4418,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5441,22 +5441,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5472,22 +5472,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5503,22 +5503,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5534,22 +5534,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5565,22 +5565,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5596,22 +5596,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5627,22 +5627,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5658,22 +5658,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5689,22 +5689,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5720,22 +5720,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5751,22 +5751,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5782,22 +5782,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5813,22 +5813,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5844,22 +5844,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5875,22 +5875,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5906,22 +5906,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5937,22 +5937,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5968,22 +5968,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -5999,22 +5999,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6030,22 +6030,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6061,22 +6061,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6092,22 +6092,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6123,22 +6123,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6154,22 +6154,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6185,22 +6185,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6216,22 +6216,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6247,22 +6247,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6278,22 +6278,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6309,22 +6309,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6340,22 +6340,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6371,22 +6371,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6402,22 +6402,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6433,22 +6433,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6464,22 +6464,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6495,22 +6495,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6526,22 +6526,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6557,22 +6557,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6588,22 +6588,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6619,22 +6619,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6650,22 +6650,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6681,22 +6681,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6712,22 +6712,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6743,22 +6743,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6774,22 +6774,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6805,22 +6805,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6836,22 +6836,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6867,22 +6867,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6898,22 +6898,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6929,22 +6929,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6960,22 +6960,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -6991,22 +6991,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7022,22 +7022,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7053,22 +7053,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7084,22 +7084,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7115,22 +7115,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7146,22 +7146,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7177,22 +7177,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7208,22 +7208,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7239,22 +7239,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7270,22 +7270,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7301,22 +7301,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7332,22 +7332,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7363,22 +7363,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7394,22 +7394,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7425,22 +7425,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7456,22 +7456,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7487,22 +7487,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7518,22 +7518,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7549,22 +7549,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7580,22 +7580,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7611,22 +7611,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7642,22 +7642,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7673,22 +7673,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7704,22 +7704,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7735,22 +7735,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7766,22 +7766,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7797,22 +7797,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7828,22 +7828,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7859,22 +7859,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7890,22 +7890,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7921,22 +7921,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7952,22 +7952,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -7983,22 +7983,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8014,22 +8014,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8045,22 +8045,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8076,22 +8076,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8107,22 +8107,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8138,22 +8138,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8169,22 +8169,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8200,22 +8200,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8231,22 +8231,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8262,22 +8262,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8293,22 +8293,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8324,22 +8324,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8355,22 +8355,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8386,22 +8386,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8417,22 +8417,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8448,22 +8448,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8479,22 +8479,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8510,22 +8510,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8541,22 +8541,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8572,22 +8572,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8603,22 +8603,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8634,22 +8634,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8665,22 +8665,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8696,22 +8696,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8727,22 +8727,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8758,22 +8758,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8789,22 +8789,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8820,22 +8820,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8851,22 +8851,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8882,22 +8882,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8913,22 +8913,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8944,22 +8944,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -8975,22 +8975,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9006,22 +9006,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9130,22 +9130,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9161,22 +9161,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9192,22 +9192,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9223,22 +9223,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9254,22 +9254,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9285,22 +9285,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9316,22 +9316,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9347,22 +9347,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9409,22 +9409,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9626,22 +9626,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9657,22 +9657,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9688,22 +9688,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9719,22 +9719,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9750,22 +9750,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9781,22 +9781,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9812,22 +9812,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9843,22 +9843,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9874,22 +9874,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9905,22 +9905,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9936,22 +9936,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9967,22 +9967,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -9998,22 +9998,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10029,22 +10029,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10060,22 +10060,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10153,22 +10153,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10277,22 +10277,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10401,22 +10401,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10432,22 +10432,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10463,22 +10463,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10494,22 +10494,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10525,53 +10525,53 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
   {
    "uid": "swe-2-high",
    "label": "SWE-2 High",
-   "input": 0.5,
-   "output": 2.5,
+   "input": 0.0,
+   "output": 0.0,
    "cache_write": 0.0,
-   "cache_read": 0.05,
-   "tier": "Live",
+   "cache_read": 0.0,
+   "tier": "Self-serve",
    "rate_sources": {
     "input": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     },
     "output": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
-    },
-    "cache_read": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
+    },
+    "cache_read": {
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     }
    }
   },
@@ -10587,17 +10587,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -10646,31 +10646,31 @@
   {
    "uid": "swe-2-max",
    "label": "SWE-2 Max",
-   "input": 0.5,
-   "output": 2.5,
+   "input": 0.0,
+   "output": 0.0,
    "cache_write": 0.0,
-   "cache_read": 0.05,
-   "tier": "Live",
+   "cache_read": 0.0,
+   "tier": "Self-serve",
    "rate_sources": {
     "input": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     },
     "output": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
-    },
-    "cache_read": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
+    },
+    "cache_read": {
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     }
    }
   },
@@ -10686,17 +10686,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -10707,31 +10707,31 @@
   {
    "uid": "swe-2-medium",
    "label": "SWE-2 Medium",
-   "input": 0.5,
-   "output": 2.5,
+   "input": 0.0,
+   "output": 0.0,
    "cache_write": 0.0,
-   "cache_read": 0.05,
-   "tier": "Live",
+   "cache_read": 0.0,
+   "tier": "Self-serve",
    "rate_sources": {
     "input": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     },
     "output": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
-    },
-    "cache_read": {
-     "kind": "catalog",
-     "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
+    },
+    "cache_read": {
+     "kind": "docs",
+     "tier": "Self-serve",
+     "date": "2026-12-02"
     }
    }
   },
@@ -10747,17 +10747,17 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "manual",
@@ -10777,22 +10777,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10808,22 +10808,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10839,22 +10839,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10870,22 +10870,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10901,22 +10901,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10932,22 +10932,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10963,22 +10963,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -10994,22 +10994,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -11025,22 +11025,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -11056,22 +11056,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -11087,22 +11087,22 @@
     "input": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "catalog",
      "src": "GetCliModelConfigs",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -11118,22 +11118,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
@@ -11149,22 +11149,22 @@
     "input": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "output": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_write": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     },
     "cache_read": {
      "kind": "docs",
      "tier": "Self-serve",
-     "date": "2026-12-01"
+     "date": "2026-12-02"
     }
    }
   },
