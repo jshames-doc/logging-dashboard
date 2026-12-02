@@ -27,12 +27,17 @@ CREATE INDEX idx_message_nodes_session ON message_nodes(session_id);
 """
 
 
-def msg(role, rid=None, mid="m", model=None, inp=0, out=0, cw=0, cr=0, at=None, tps=None):
+def msg(role, rid=None, mid="m", model=None, inp=0, out=0, cw=0, cr=0, at=None, tps=None, tot=None, ttft=None):
     meta = {"request_id": rid, "generation_model": model, "created_at": at}
     if role == "assistant" and rid:
         meta["metrics"] = {"input_tokens": inp, "output_tokens": out, "cache_creation_tokens": cw, "cache_read_tokens": cr}
-        if tps is not None:
-            meta["metrics"]["tokens_per_sec"] = tps
+        if tps is not None and out and tot is None and ttft is None:
+            # convenience: synthesize a healthy streamed timing at that speed (ttft 100 ms, then generation)
+            ttft, tot = 100.0, 100.0 + out * 1000.0 / tps
+        if tot is not None:
+            meta["metrics"]["total_time_ms"] = tot
+        if ttft is not None:
+            meta["metrics"]["ttft_ms"] = ttft
     return json.dumps({"message_id": mid, "role": role, "content": "", "metadata": meta}, separators=(",", ":"))
 
 
@@ -99,22 +104,40 @@ class AggregationTest(DBFixture):
         self.assertEqual(served["model-a"]["tps"], 250.0)  # 10 measured output tokens / 0.04 s
         self.assertEqual(served["model-b"]["tps"], 100.0)
 
-    def test_tps_ignores_missing_or_invalid_speed(self):
+    def test_tps_generation_time_derivation(self):
         c = sqlite3.connect(self.db)
         nodes = [
-            msg("assistant", "t1", "t1", "model-a", inp=1, out=0, tps=5000),  # no output: no generation time
-            msg("assistant", "t2", "t2", "model-a", inp=1, out=4, tps=0),     # zero speed: unusable
-            msg("assistant", "t3", "t3", "model-a", inp=1, out=4, tps=-5),    # negative speed: unusable
-            msg("assistant", "t4", "t4", "model-a", inp=1, out=4, tps=200),   # 20 ms
+            msg("assistant", "t1", "t1", "model-a", inp=1, out=0, tot=500, ttft=100),   # no output: no generation time
+            msg("assistant", "t2", "t2", "model-a", inp=1, out=4),                      # no total_time: unmeasurable
+            msg("assistant", "t3", "t3", "model-a", inp=1, out=4, tot=120, ttft=100),   # streamed: gen = 20 ms
+            msg("assistant", "t4", "t4", "model-a", inp=1, out=4, tot=80),              # no ttft: whole round trip
+            msg("assistant", "t5", "t5", "model-a", inp=1, out=50, tot=4201, ttft=4200),  # ttft≈total: not really
+                                                                                        # streamed -> whole round trip
         ]
         c.executemany("INSERT INTO message_nodes (session_id,node_id,chat_message,created_at) VALUES ('s9',?,?,?)",
                       [(i, n, 400 + i) for i, n in enumerate(nodes)])
         c.commit()
         c.close()
         (m,) = server.aggregate_session(self.conn, "s9")[0]
-        self.assertEqual((m["messages"], m["output"], m["gen_ms"]), (4, 12, 20.0))
-        self.assertEqual(m["tps_output"], 4)
-        self.assertEqual(server.with_price(m)["tps"], 200.0)  # only 4 tokens have measurable time
+        self.assertEqual((m["messages"], m["output"]), (5, 62))
+        self.assertAlmostEqual(m["gen_ms"], 20.0 + 80.0 + 4201.0)
+        self.assertEqual(m["tps_output"], 4 + 4 + 50)  # t1/t2 contribute no measured output
+        self.assertAlmostEqual(server.with_price(m)["tps"], round(58 * 1000.0 / 4301.0, 1))
+
+    def test_tps_plausibility_floor_boundary(self):
+        c = sqlite3.connect(self.db)
+        nodes = [
+            # 50 tokens in exactly 50 ms = 1000 tok/s, at the floor: accepted as streamed
+            msg("assistant", "t1", "t1", "model-a", inp=1, out=50, tot=150, ttft=100),
+            # 50 tokens in 49 ms: faster than 1000 tok/s, implausible -> falls back to total
+            msg("assistant", "t2", "t2", "model-a", inp=1, out=50, tot=149, ttft=100),
+        ]
+        c.executemany("INSERT INTO message_nodes (session_id,node_id,chat_message,created_at) VALUES ('s8',?,?,?)",
+                      [(i, n, 400 + i) for i, n in enumerate(nodes)])
+        c.commit()
+        c.close()
+        (m,) = server.aggregate_session(self.conn, "s8")[0]
+        self.assertAlmostEqual(m["gen_ms"], 50.0 + 149.0)
 
     def test_untracked_speed_yields_null_tps(self):
         res = {m["model"]: server.with_price(m) for m in server.aggregate_session(self.conn, "s2")[0]}

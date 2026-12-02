@@ -33,9 +33,15 @@
 - Tokens come from `message_nodes.chat_message -> $.metadata.metrics` on assistant messages, deduped by `request_id`
   (forked branches duplicate nodes; falls back to `message_id`, and rows with neither are all counted — only non-null keys dedupe).
   Input = input_tokens + cache_creation_tokens; Cached = cache_read_tokens.
-- TPS = measured output tokens / generation time, token-weighted (sum(tps_output) / sum(gen_ms)). The CLI stores `tokens_per_sec`
-  per message (= output / (total_time_ms − ttft_ms); ttft_ms is null in ~⅓ of rows), so the aggregator derives
-  `gen_ms = output_tokens / tokens_per_sec * 1000`, skipping rows without positive output/tps in both the numerator
+- TPS = measured output tokens / generation time, token-weighted (sum(tps_output) / sum(gen_ms)). The aggregator derives
+  `gen_ms` from `total_time_ms`/`ttft_ms` itself rather than trusting the stored `tokens_per_sec` (= output /
+  (total_time_ms − ttft_ms)): for ~12% of rows ttft lands within a few ms of total (the response wasn't meaningfully
+  streamed, so first token ≈ completion), making the stored speed physically impossible (up to 538k tok/s observed) and
+  inflating token-weighted aggregates by orders of magnitude, since such rows contribute full output tokens but ~zero
+  gen time. When the streamed generation time (total − ttft) is at least `MIN_MS_PER_TOKEN` (1.0) ms per output token —
+  a 1000 tok/s plausibility ceiling — it is used (ttft excluded); otherwise the row is treated as non-streamed and the
+  whole round trip `total_time_ms` is used, matching what the CLI itself does for null-ttft rows (their stored
+  tokens_per_sec == output/total exactly). Rows without positive output/total are unmeasured in both the numerator
   (`tps_output`) and denominator; overall output totals still include unmeasured responses.
   TPS is computed at serve time in `with_price` and per report group; shown as a table column (after Output), an
   "Avg TPS" totals card, and a report column.
@@ -44,7 +50,8 @@
   a details stat + per-model column, and a report column.
 - `message_nodes.created_at` is rewritten on save; use `$.metadata.created_at` for real message times.
 - Aggregates cached in `.cache/sessions_cache.json`, keyed by `src:session-id` and invalidated on `last_activity_at` change; bump `CACHE_VERSION` when the aggregate shape changes.
-  Cache version 12 adds `tps_output` alongside `gen_ms` in model and daily totals; version 13 adds `ttft_sum`/`ttft_n`.
+  Cache version 12 adds `tps_output` alongside `gen_ms` in model and daily totals; version 13 adds `ttft_sum`/`ttft_n`;
+  version 14 re-derives `gen_ms` from total/ttft with the streaming plausibility floor instead of stored tokens_per_sec.
   Each session stores `models` (per-model totals) and `daily` (per-(model, local server day) totals, same fields plus `long`
   and `usage`: deduplicated request timestamps and token parts, including long-prompt parts when applicable).
 - Report maker: **Report** button -> dialog backed by `GET /api/report?group=model|workspace|day|week|month&from=YYYY-MM-DD&to=YYYY-MM-DD&exc=slug,slug&hidden=1`.

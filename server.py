@@ -50,7 +50,10 @@ DB_PATHS = _configured_dbs()
 DB_SOURCES = [(_db_label(p, DB_PATHS), p) for p in DB_PATHS]
 CACHE_PATH = ROOT / ".cache" / "sessions_cache.json"
 HOST, PORT = "127.0.0.1", int(os.environ.get("DASHBOARD_PORT", "8765"))
-CACHE_VERSION = 13  # 13: track ttft_sum/ttft_n for avg time-to-first-token
+CACHE_VERSION = 14  # 14: gen_ms derived from total_time/ttft with a plausibility floor, not stored tokens_per_sec
+# Generation faster than 1000 tok/s (1 ms/token) is physically implausible for these models;
+# rows below the floor weren't meaningfully streamed, so total_time_ms is their honest duration.
+MIN_MS_PER_TOKEN = 1.0
 
 ASSISTANT_SQL = """
 SELECT json_extract(chat_message, '$.metadata.request_id'),
@@ -126,14 +129,22 @@ def aggregate_session(conn, session_id, fallback_model=""):
         d["cached"] += cr
         usage = {"at": created, "input": inp, "output": out, "cache_write": cw, "cache_read": cr}
         d["usage"].append(usage)
-        tps = m.get("tokens_per_sec")  # generation time for the TPS metric: out / tps, ttft excluded
-        if out > 0 and isinstance(tps, (int, float)) and tps > 0:
-            gen_ms = out * 1000.0 / tps
+        # Generation time for the TPS metric, derived from total_time_ms/ttft_ms rather than the
+        # stored tokens_per_sec: for ~12% of rows ttft lands within a few ms of total (the response
+        # wasn't streamed, so first token == completion), making total-ttft a few ms of jitter and
+        # the stored tps physically impossible (up to 538k tok/s observed). When the streamed
+        # generation time is implausibly short for the token count (< MIN_MS_PER_TOKEN per token),
+        # or ttft is missing, treat the row as non-streamed and use the whole round trip — the same
+        # fallback the CLI itself applies to null-ttft rows (their stored tps == output/total).
+        ttft = m.get("ttft_ms")  # time to first token; null on ~⅓ of rows
+        tot = m.get("total_time_ms")
+        if out > 0 and isinstance(tot, (int, float)) and tot > 0:
+            streamed = tot - ttft if isinstance(ttft, (int, float)) and 0 < ttft < tot else None
+            gen_ms = streamed if streamed is not None and streamed >= out * MIN_MS_PER_TOKEN else tot
             agg["gen_ms"] += gen_ms
             d["gen_ms"] += gen_ms
             agg["tps_output"] += out
             d["tps_output"] += out
-        ttft = m.get("ttft_ms")  # time to first token; null on ~⅓ of rows
         if isinstance(ttft, (int, float)) and ttft > 0:
             agg["ttft_sum"] += ttft
             agg["ttft_n"] += 1
