@@ -517,10 +517,11 @@ vm.runInContext(`
 `, context);
 const html = element("runway").innerHTML;
 assert.equal(element("runway").hidden, false);
-assert.ok(html.includes("62%"));
+assert.ok(html.includes("38%"));
+assert.ok(html.includes("quota used"));
 assert.ok(html.includes("Resets in"));
 assert.ok(html.includes('role="meter"'));
-assert.ok(html.includes('aria-valuenow="62"'));
+assert.ok(html.includes('aria-valuenow="38"'));
 const unknown = vm.runInContext(`runwayCardHTML("daily", { remaining: null, reset: null,
   cycle_start: null, rate_per_hr: null, hours_left: null, exhausts_at: null,
   status: "unknown", confidence: "none", samples: 0, sampled_at: null }, 1000000)`, context);

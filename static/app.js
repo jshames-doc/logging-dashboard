@@ -151,16 +151,17 @@ const rwClock = (t) => new Date(t * 1000).toLocaleTimeString(undefined, { hour: 
 const rwNow = () => (state.runway.generated || Date.now() / 1000) + (Date.now() - state.runwayReceivedAt) / 1000;
 
 function runwayCardHTML(name, c, now) {
-  const pct = c.remaining == null ? null : Math.round(Math.min(100, Math.max(0, c.remaining)));
-  const cls = pct == null || pct <= 0 ? "empty" : pct < 20 ? "low" : pct <= 50 ? "warn" : "good";
+  const remaining = c.remaining == null ? null : Math.round(Math.min(100, Math.max(0, c.remaining)));
+  const pct = remaining == null ? null : 100 - remaining;
+  const cls = remaining == null || remaining <= 0 ? "empty" : remaining < 20 ? "low" : remaining <= 50 ? "warn" : "good";
   const resetLine = c.reset == null ? "Reset time unknown"
     : c.reset <= now ? "Reset time passed — waiting for a fresh sample"
     : `Resets in ${rwDur(c.reset - now)} · ${rwClock(c.reset)}`;
   const exhaustIn = c.exhausts_at == null ? null : Math.max(0, c.exhausts_at - now);
   const aria = pct == null ? 'aria-valuetext="Quota unknown"'
-    : `aria-valuenow="${pct}" aria-valuetext="${pct} percent remaining${c.status === "ok" && exhaustIn ? `; projected to run out in ${rwDurWords(exhaustIn)}` : ""}"`;
+    : `aria-valuenow="${pct}" aria-valuetext="${pct} percent used${c.status === "ok" && exhaustIn ? `; projected to run out in ${rwDurWords(exhaustIn)}` : ""}"`;
   return `<div class="runway-card">
-    <div class="rw-top"><span class="rw-lbl">${name[0].toUpperCase() + name.slice(1)} quota remaining</span><span class="rw-val">${pct == null ? "—" : `${pct}%`}</span></div>
+    <div class="rw-top"><span class="rw-lbl">${name[0].toUpperCase() + name.slice(1)} quota used</span><span class="rw-val">${pct == null ? "—" : `${pct}%`}</span></div>
     <div class="meter ${cls}" role="meter" aria-valuemin="0" aria-valuemax="100" ${aria}><i style="width:${pct || 0}%"></i></div>
     <div class="rw-reset">${resetLine}</div>
   </div>`;

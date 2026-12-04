@@ -68,9 +68,9 @@ It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
   the CLI's `/usage` panel makes). A value is only valid until that sample's
   reset; past it the cell shows `—`. Percent fields only exist on quota-billed
   plans.
-- The **quota runway** strip under the header shows each quota meter and its
-  reset countdown. The widget updates on the page's normal 20-second ping;
-  countdowns tick locally.
+- The **quota runway** strip under the header shows each quota meter as
+  percentage used, plus its reset countdown. The widget updates on the page's
+  normal 20-second ping; countdowns tick locally.
 - **Double-click a row** (or focus it and press Enter) for full session details
   across all models, regardless of table filters.
 - **$ Prices** shows the rate card; **Rescan database** re-reads `sessions.db`

@@ -156,7 +156,8 @@
   flat|lasts|ok; confidence none|low|medium|high; cycle-average fallback is always low). It's an additive `runway` field on
   `/api/data` and `/api/ping`, rendered by the `#runway` widget after the header (`setRunway`/`renderRunway`/`runwayCardHTML`
   in app.js; the ping response feeds it and a 30 s ticker advances countdowns against `runway.generated`, not the client
-  clock).
+  clock). The API/history values stay percent-remaining, but the runway cards display percent used (`100 - remaining`);
+  their urgency colors still key off remaining.
 - Cloud sessions (`src: "cloud"`): `cloud_sessions.py` pulls Devin Cloud sessions via the v3 API as a third source.
   Auth = PAT (`cog_…`) + org id (`org-…`) from Settings -> Devin API; configured by env `DEVIN_API_TOKEN` / `DEVIN_ORG_ID`
   (optional `DEVIN_API_BASE`, default https://api.devin.ai) or gitignored `cloud_config.json` {token, org_id, api_base}
