@@ -46,6 +46,17 @@
    "cache_read": 0.059
   },
   {
+   "label": "SWE-2.1 Priority",
+   "uids": ["swe-2-1-priority", "swe-2-1-low-priority", "swe-2-1-medium-priority",
+            "swe-2-1-high-priority", "swe-2-1-xhigh-priority", "swe-2-1-max-priority"],
+   "source": "Devin client model catalog (GetCliModelConfigs); no published cache-write rate",
+   "noted": "2026-12-12",
+   "input": 0.5,
+   "output": 2.5,
+   "cache_write": 0.0,
+   "cache_read": 0.05
+  },
+  {
    "label": "SWE-2 Lightning",
    "uids": ["swe-2-lightning", "swe-2-low-lightning", "swe-2-medium-lightning",
             "swe-2-high-lightning", "swe-2-xhigh-lightning", "swe-2-max-lightning",

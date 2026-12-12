@@ -874,6 +874,15 @@ class PricingTest(DBFixture):
         self.assertEqual(pricing.resolve("claude-5-fable-low"), "Claude Fable 5 Low")
         self.assertEqual(pricing.resolve("CLAUDE-OPUS-5-5-MEDIUM-FAST"), "Claude Opus 5.5 Medium Fast")
 
+    def test_resolve_swe_2_1_priority_slugs(self):
+        # SWE-2.1 priority uids are in the client catalog but unpublished on the
+        # docs page (no cache-write rate), so they're covered by a manual entry.
+        for slug in ("swe-2-1-priority", "swe-2-1-low-priority", "swe-2-1-medium-priority",
+                     "swe-2-1-high-priority", "swe-2-1-xhigh-priority", "swe-2-1-max-priority"):
+            self.assertEqual(pricing.resolve(slug), "SWE-2.1 Priority", slug)
+        self.assertEqual(pricing.price_info("swe-2-1-medium-priority"),
+                         ("SWE-2.1 Priority", (0.5, 2.5, 0.0, 0.05)))
+
     def test_resolve_ignores_mmdd_build_stamp(self):
         self.assertEqual(pricing.resolve("deepseek-v4-1-flash-1017-high"), "DeepSeek V4.1 Flash High")
         self.assertEqual(pricing.resolve("deepseek-v4-1-flash-high"), "DeepSeek V4.1 Flash High")
