@@ -1977,6 +1977,57 @@ class SamplerTest(unittest.TestCase):
         srv.assert_not_called()
 
 
+class WslDbsTest(unittest.TestCase):
+    UNC = r"\\wsl.localhost\Ubuntu\home\jeff\.local\share\devin\cli\sessions.db"
+
+    def test_env_unc_path_registers_snapshot(self):
+        with mock.patch.dict(os.environ, {"SESSIONS_DB": self.UNC}):
+            dbs = server._wsl_dbs()
+            paths = server._configured_dbs()
+        self.assertEqual(dbs, {"wsl-ubuntu-jeff-cli": {
+            "distro": "Ubuntu",
+            "linux": "/home/jeff/.local/share/devin/cli/sessions.db"}})
+        self.assertEqual(paths, [server.WSL_SNAP_ROOT / "wsl-ubuntu-jeff-cli" / "sessions.db"])
+
+    def test_wsl_key_fallback_for_nonstandard_layout(self):
+        self.assertEqual(server._wsl_key("Ubuntu", "/opt/x/db/sessions.db"),
+                         "wsl-ubuntu-db")
+
+    def test_wsl_linux_path_maps_drive_to_mnt(self):
+        out = server._wsl_linux_path(Path(os.environ.get("SystemDrive", "C:")) / "a" / "b.db")
+        self.assertTrue(out.startswith("/mnt/"))
+        self.assertTrue(out.endswith("/a/b.db"))
+
+    def test_sync_removes_stale_snapshot_on_failure(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        snap = Path(tmp.name) / "wsl-ubuntu-jeff-cli" / "sessions.db"
+        snap.parent.mkdir(parents=True)
+        snap.write_bytes(b"stale")
+        with mock.patch.object(server, "WSL_DBS",
+                               {"wsl-ubuntu-jeff-cli": {"distro": "Ubuntu", "linux": "/x/sessions.db"}}), \
+             mock.patch.object(server, "WSL_SNAP_ROOT", Path(tmp.name)), \
+             mock.patch.object(server.subprocess, "run",
+                               return_value=mock.Mock(returncode=1)) as run:
+            server.sync_wsl_dbs()
+        self.assertFalse(snap.exists())
+        run.assert_called_once()
+        self.assertEqual(run.call_args[0][0][:4], ["wsl.exe", "-d", "Ubuntu", "--"])
+
+    def test_sync_success_keeps_snapshot(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        snap = Path(tmp.name) / "wsl-ubuntu-jeff-cli" / "sessions.db"
+        snap.parent.mkdir(parents=True)
+        snap.write_bytes(b"kept")
+        with mock.patch.object(server, "WSL_DBS",
+                               {"wsl-ubuntu-jeff-cli": {"distro": "Ubuntu", "linux": "/x/sessions.db"}}), \
+             mock.patch.object(server, "WSL_SNAP_ROOT", Path(tmp.name)), \
+             mock.patch.object(server.subprocess, "run", return_value=mock.Mock(returncode=0)):
+            server.sync_wsl_dbs()
+        self.assertTrue(snap.exists())
+
+
 class AllowanceTest(unittest.TestCase):
     DAY = "2026-10-20"
 

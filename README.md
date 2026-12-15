@@ -3,7 +3,8 @@
 A local, read-only dashboard for token usage across your Devin sessions.
 It reads the Devin `sessions.db` files directly from your machine — both the
 CLI's (`%APPDATA%\devin\cli`) and the IDE's (`%APPDATA%\devin\cli-next`) when
-present — aggregates token metrics per session and model, estimates cost at
+present, plus any `~/.local/share/devin/*/sessions.db` inside running **WSL**
+distros — aggregates token metrics per session and model, estimates cost at
 published rates, and serves a single-page dashboard on `127.0.0.1`.
 It can also list your **Devin Cloud** sessions (the ones started from
 app.devin.ai, automations, etc.) as a third source, if you give it a personal
@@ -46,6 +47,20 @@ SESSIONS_DB=/path/to/sessions.db python server.py
 
 `SESSIONS_DB` is required there because the default paths use `%APPDATA%`.
 It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
+On Windows, a `\\wsl.localhost\<distro>\...` or `\\wsl$\<distro>\...` path is
+snapshotted locally before scanning (see below).
+
+### WSL
+
+Devin sessions created inside WSL are picked up automatically: at each scan the
+server lists running distros (`wsl.exe -l -q`), finds every
+`/home/*/.local/share/devin/*/sessions.db`, and snapshots it to
+`.cache/wsl/<key>/sessions.db` using SQLite's online backup API run inside the
+distro (`wsl.exe` + `python3`) — Windows sqlite can't open the `\\wsl` UNC path
+directly, and the backup gives a consistent copy of the live WAL database.
+Those rows get a **Source** label like `wsl-ubuntu-jeff-cli`. Requires `python3`
+in the distro; a stopped distro (or failed copy) drops the source from the
+scan.
 
 ## Using the dashboard
 
@@ -164,7 +179,7 @@ stored in this repository.
 
 | Env var          | Default                                                    | Purpose                              |
 |------------------|------------------------------------------------------------|--------------------------------------|
-| `SESSIONS_DB`    | `%APPDATA%\devin\cli\sessions.db` and `...\cli-next\…`     | Database paths (`os.pathsep`-joined) |
+| `SESSIONS_DB`    | `%APPDATA%\devin\cli\sessions.db`, `...\cli-next\…`, and WSL dbs | Database paths (`os.pathsep`-joined; WSL UNC paths allowed) |
 | `DASHBOARD_PORT` | `8765`                                                     | Port to listen on                    |
 | `DASHBOARD_APP`  | installed "Session Ledger" web app, else browser           | App/browser to open; `browser` forces a browser tab |
 | `DEVIN_API_TOKEN` / `DEVIN_ORG_ID` | unset (cloud sync off)          | Devin Cloud PAT + org ID; `cloud_config.json` also works |

@@ -25,6 +25,13 @@
 - Tests: `python -m unittest test_server` (requires Node.js for the model-filter unit test; uses a mocked DOM, no browser).
 - Data source: every existing `sessions.db` under `%APPDATA%\devin\cli` (CLI) and `%APPDATA%\devin\cli-next` (IDE),
   opened read-only and merged; override with `SESSIONS_DB` (accepts an `os.pathsep`-joined list). Port override: `DASHBOARD_PORT`.
+  WSL: `_wsl_dbs` finds every `/home/*/.local/share/devin/*/sessions.db` in each running distro (`wsl.exe -l -q`,
+  files reached via `\\wsl.localhost\<distro>`); `sync_wsl_dbs` snapshots each into `.cache/wsl/wsl-<distro>-<user>-<dir>/sessions.db`
+  by running SQLite's backup API inside the distro (`wsl.exe -d <distro> -- python3 -c ...`, dst via `/mnt/<drive>`) —
+  Windows sqlite can't open the UNC path in URI mode, and backup() gives a consistent copy of the live WAL db.
+  Called once in `main()` (so WSL-only setups pass the existence check) and at the top of `State._refresh`; a failed
+  copy deletes the stale snapshot so the source drops out. Source label is the snapshot dir name (e.g.
+  `wsl-ubuntu-jeff-cli`); `/api/data`'s `db` field displays it as `wsl:<linux path>` via `_src_display`.
   Each session is tagged `src` = the DB's parent folder name (the **Source** column); cache keys are `src:session-id` so
   identical session ids across DBs can't collide. UI session counts, multi-model markers (a teal left rail `tr.multi`
   on every row of a multi-listing session; `state.multi` is a sessionKey -> count Map surfaced in the row tooltip),
