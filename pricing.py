@@ -45,7 +45,7 @@ OVERRIDES = {
 
 # Rebuilt by _load() whenever either pricing file changes.
 DATA, RATES, LONG_RATES, UIDS = {}, {}, {}, {}
-_EXACT, _LOOSE, _RESOLVED = {}, {}, {}
+_EXACT, _LOOSE, _NO_BUILD, _RESOLVED = {}, {}, {}, {}
 _mtime, _lock = None, threading.Lock()
 
 _TOK = re.compile(r"[a-z0-9]+")
@@ -116,7 +116,7 @@ def _load():
         uids = {u for m in published for u in _uids(m)}
         extra = [{**m, "uid": muids[0], "tier": "Manual"} for m in _models(manual)
                  if (muids := _uids(m)) and m["label"] not in labels and not set(muids) & uids]
-        for d in (DATA, RATES, LONG_RATES, UIDS, _EXACT, _LOOSE, _RESOLVED):
+        for d in (DATA, RATES, LONG_RATES, UIDS, _EXACT, _LOOSE, _NO_BUILD, _RESOLVED):
             d.clear()
         DATA.update(data, models=published + extra)
         for m in published + extra:
@@ -125,6 +125,7 @@ def _load():
             toks = _tokens(m["label"])
             _EXACT.setdefault(toks, m["label"])
             _LOOSE.setdefault(_strip(toks), m["label"])
+            _NO_BUILD.setdefault(_strip(_no_build(toks)), m["label"])
             try:
                 RATES.setdefault(m["label"], tuple(float(m[c]) for c in COSTS))
                 lp = m.get("long_prompt")
@@ -142,8 +143,8 @@ def resolve(model_name):
     1. OVERRIDES; 2. exact published model_uid (most DB slugs are uids);
     3. ordered-token match against labels, then ignoring 'thinking'
        (e.g. gpt-5-6-luna-high -> GPT-5.6 Luna High Thinking), then also
-       ignoring an MMDD build stamp (deepseek-v4-1-flash-1017-high ->
-       DeepSeek V4.1 Flash High).
+       ignoring an MMDD build stamp on either side (deepseek-v4-1-flash-1214-high ->
+       DeepSeek V4.1 Flash 1017 High).
     """
     _load()
     if model_name in _RESOLVED:
@@ -154,7 +155,7 @@ def resolve(model_name):
     if label is None:
         toks = _tokens(model_name)
         label = (_EXACT.get(toks) or _LOOSE.get(_strip(toks))
-                 or _LOOSE.get(_strip(_no_build(toks))))
+                 or _NO_BUILD.get(_strip(_no_build(toks))))
     _RESOLVED[model_name] = label
     return label
 

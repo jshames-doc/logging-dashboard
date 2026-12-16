@@ -16,8 +16,10 @@ overlapping UID matches the published docs rates exactly).
 
 The catalog has no cache-write rate, so cache_write comes from (1) the docs
 page's selected tier by exact UID, then (2) a trusted previous-snapshot value
-for that UID. Models with no trusted cache-write rate stay unpriced rather
-than getting a guessed rate.
+for that UID. Models still missing a cache-write rate are priced anyway with
+cache_write estimated at the input rate (kind "est", tier "Live·est"); an
+estimated rate is never trusted, so a later docs/prior value replaces it and
+it can never be retained as Legacy.
 
 The docs page (docs.devin.ai/desktop/models) still covers models missing from
 the catalog, and --docs-only restores the all-docs flow for use when the RPC
@@ -301,7 +303,7 @@ def _legacy(old, models, plabels, puids, stats):
 
 
 def merge(catalog, docs_by_uid, old, manual, fetched, promote=False):
-    """New model list: catalog models (docs/reused cache_write), docs coverage
+    """New model list: catalog models (docs/reused/estimated cache_write), docs coverage
     for out-of-catalog uids, and trusted Legacy retention. An empty catalog is
     the docs-only path: every validated docs entry is emitted.
 
@@ -319,7 +321,7 @@ def merge(catalog, docs_by_uid, old, manual, fetched, promote=False):
     old_fetched = (old or {}).get("fetched")
     old_by_uid = {m["uid"]: m for m in (old or {}).get("models", [])
                   if isinstance(m, dict) and isinstance(m.get("uid"), str)}
-    stats = {"protected": [], "missing_cw": [], "legacy": 0, "dropped": 0, "docs_rejected": 0,
+    stats = {"protected": [], "est_cw": [], "legacy": 0, "dropped": 0, "docs_rejected": 0,
              "promoted": [], "manual_kept": 0, "manual_retained": 0}
     models = []
     for uid in sorted(catalog):
@@ -347,8 +349,8 @@ def merge(catalog, docs_by_uid, old, manual, fetched, promote=False):
                 if mm is not None and _num(mm.get("cache_write")) is not None:
                     cw, cwsrc = _num(mm["cache_write"]), _manual_src(mm)
         if cw is None:
-            stats["missing_cw"].append(uid)
-            continue
+            cw, cwsrc, tier = cm["input"], {"kind": "est", "date": fetched}, "Live·est"
+            stats["est_cw"].append(uid)
         m = {"uid": uid, "label": cm["label"], "input": cm["input"],
              "output": cm["output"], "cache_write": cw, "cache_read": cm["cache_read"],
              "tier": tier, "rate_sources": {**rs, "cache_write": cwsrc}}
@@ -582,9 +584,10 @@ def main(argv=None):
               + ", ".join(stats["promoted"][:8]) + (" ..." if len(stats["promoted"]) > 8 else ""))
     if stats["manual_kept"]:
         print(f"{stats['manual_kept']} manual entries retained for catalog-uncovered aliases (tier \"Manual\")")
-    if stats["missing_cw"]:
-        print(f"{len(stats['missing_cw'])} catalog models unpriced (no trusted cache-write rate): "
-              + ", ".join(stats["missing_cw"][:8]) + (" ..." if len(stats["missing_cw"]) > 8 else ""))
+    if stats["est_cw"]:
+        print(f"{len(stats['est_cw'])} catalog models priced with cache-write estimated at the "
+              "input rate (no published rate): "
+              + ", ".join(stats["est_cw"][:8]) + (" ..." if len(stats["est_cw"]) > 8 else ""))
     if stats["docs_rejected"]:
         print(f"{stats['docs_rejected']} docs entries rejected (invalid rates)")
     if stats["dropped"]:

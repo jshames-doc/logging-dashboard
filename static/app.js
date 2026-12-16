@@ -739,7 +739,8 @@ function provTitle(m) {
     if (!s || !s.kind) return `${k.replace("_", " ")}: unknown source`;
     const where = s.kind === "catalog" ? (s.src || "GetCliModelConfigs")
       : s.kind === "docs" ? `docs page (${s.tier || "?"})`
-      : s.kind === "manual" ? "pricing_manual.json" : s.kind;
+      : s.kind === "manual" ? "pricing_manual.json"
+      : s.kind === "est" ? "estimated at the input rate" : s.kind;
     return `${k.replace("_", " ")}: ${where}, observed ${s.date || "?"}`;
   }).join("\n");
 }

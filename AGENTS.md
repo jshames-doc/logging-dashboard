@@ -105,11 +105,14 @@
 - The docs page (docs.devin.ai/desktop/models `modelCostData`, Self-serve `TEAMS_TIER_PRO` preferred, Enterprise-ACU
   fallback — `TEAMS_TIER_ENTERPRISE_SAAS` accepted — matched by exact UID after tier selection) is still fetched in
   default mode for cache-write rates (the catalog has none) and out-of-catalog models; a docs outage degrades to a
-  warning + trusted prior-snapshot cache-write rates. **No cache-write heuristics**: a catalog model without a docs
-  or trusted prior rate stays unpriced and is reported. Tiers in the Prices dialog: `Live` (catalog + fresh docs
-  cache-write), `Live·cached` (catalog + reused cache-write), Self-serve/Devin Enterprise/Enterprise SaaS
+  warning + trusted prior-snapshot cache-write rates. A catalog model with no docs or trusted prior cache-write rate
+  is priced anyway with cache_write estimated at the input rate (`kind: "est"`, tier `Live·est`, reported in the
+  summary); the estimate is never trusted, so a later docs/prior value replaces it and it can't become Legacy.
+  Tiers in the Prices dialog: `Live` (catalog + fresh docs
+  cache-write), `Live·cached` (catalog + reused cache-write), `Live·est` (catalog + input-rate cache-write estimate),
+  Self-serve/Devin Enterprise/Enterprise SaaS
   (docs-covered), Legacy, Manual. Each model's optional `rate_sources` records per-rate
-  `{kind: catalog|docs|manual, tier|src, date}` — reused values keep their original source/date (shown in tooltips);
+  `{kind: catalog|docs|manual|est, tier|src, date}` — reused values keep their original source/date (shown in tooltips);
   pre-migration snapshots without it are trusted only for the known docs tiers (+Legacy), never estimates like
   `Live·est`. Vanished models keep last-known rates as `Legacy` only when rates+provenance are trusted.
   `pricing.py` hot-reloads the file on mtime change; no restart or cache bump needed.
