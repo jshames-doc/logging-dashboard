@@ -884,8 +884,11 @@ class PricingTest(DBFixture):
                          ("SWE-2.1 Priority", (0.5, 2.5, 0.0, 0.05)))
 
     def test_resolve_ignores_mmdd_build_stamp(self):
-        self.assertEqual(pricing.resolve("deepseek-v4-1-flash-1017-high"), "DeepSeek V4.1 Flash High")
-        self.assertEqual(pricing.resolve("deepseek-v4-1-flash-high"), "DeepSeek V4.1 Flash High")
+        # Labels carry the build stamp now (DeepSeek V4.1 Flash 1017 High); a
+        # stamped or unstamped slug lands on the stamped family label.
+        stamped = pricing.resolve("deepseek-v4-1-flash-1017-high")
+        self.assertEqual(stamped, "DeepSeek V4.1 Flash 1017 High")
+        self.assertEqual(pricing.resolve("deepseek-v4-1-flash-high"), stamped)
         self.assertEqual(pricing.resolve("deepseek-v4-1-flash-1232-high"), None)  # not a date: stays unpriced
 
     def test_session_price_from_token_parts(self):
@@ -1111,8 +1114,11 @@ class UpdatePricesMergeTest(unittest.TestCase):
 
     def test_catalog_uses_enterprise_cache_write_when_no_selfserve(self):
         models, stats = self.up.merge(self.cm("m-b", "Model B"), {}, None, None, "2026-02-01")
-        self.assertEqual(models, [])  # no docs and no fallback -> unpriced, not guessed
-        self.assertEqual(stats["missing_cw"], ["m-b"])
+        # No docs and no fallback: priced anyway, cache_write estimated at the input rate.
+        self.assertEqual((models[0]["cache_write"], models[0]["tier"]), (1.0, "Live·est"))
+        self.assertEqual(models[0]["rate_sources"]["cache_write"],
+                         {"kind": "est", "date": "2026-02-01"})
+        self.assertEqual(stats["est_cw"], ["m-b"])
         models, _ = self.up.merge(self.cm("m-b", "Model B"), self.docs, None, None, "2026-02-01")
         b = next(m for m in models if m["uid"] == "m-b")
         self.assertEqual(b["rate_sources"]["cache_write"]["tier"], "Devin Enterprise")
@@ -1137,17 +1143,19 @@ class UpdatePricesMergeTest(unittest.TestCase):
         models, _ = self.up.merge(self.cm("m-x", "X"), docs, old, None, "2026-02-01")
         self.assertEqual((models[0]["cache_write"], models[0]["tier"]), (0.0, "Live"))
 
-    def test_missing_cache_write_omits_model(self):
+    def test_missing_cache_write_estimates_input_rate(self):
         models, stats = self.up.merge(self.cm("m-x", "X"), {}, None, None, "2026-02-01")
-        self.assertEqual(models, [])
-        self.assertEqual(stats["missing_cw"], ["m-x"])
+        self.assertEqual((models[0]["cache_write"], models[0]["tier"]), (1.0, "Live·est"))
+        self.assertEqual(models[0]["rate_sources"]["cache_write"],
+                         {"kind": "est", "date": "2026-02-01"})
+        self.assertEqual(stats["est_cw"], ["m-x"])
         # A previous cache_write rate is not enough: its provenance must be trusted.
         old = {"fetched": "2026-01-01", "models": [
             {"uid": "m-x", "label": "X", "input": 1, "output": 2, "cache_write": 3,
              "cache_read": 0.5, "tier": "Live·est"}]}
         models, stats = self.up.merge(self.cm("m-x", "X"), {}, old, None, "2026-02-01")
-        self.assertEqual(models, [])
-        self.assertEqual(stats["missing_cw"], ["m-x"])
+        self.assertEqual((models[0]["cache_write"], models[0]["tier"]), (1.0, "Live·est"))
+        self.assertEqual(stats["est_cw"], ["m-x"])
 
     def test_second_update_preserves_reused_provenance(self):
         docs = {"m-x": {"uid": "m-x", "label": "X", "tier": "Self-serve",
@@ -1177,11 +1185,15 @@ class UpdatePricesMergeTest(unittest.TestCase):
         models, stats = self.up.merge({}, {}, old, None, "2026-02-01")
         self.assertEqual(models, [])
         self.assertEqual(stats["dropped"], 2)
-        # In the catalog: the estimated cache_write can't be reused.
+        # In the catalog: the estimated cache_write can't be reused, so both
+        # are re-estimated at the input rate.
         models, stats = self.up.merge({**self.cm("m-e", "E"), **self.cm("m-f", "F")},
                                       {}, old, None, "2026-02-01")
-        self.assertEqual(models, [])
-        self.assertEqual(sorted(stats["missing_cw"]), ["m-e", "m-f"])
+        self.assertEqual(len(models), 2)
+        self.assertTrue(all(m["cache_write"] == m["input"] and m["tier"] == "Live·est"
+                            and m["rate_sources"]["cache_write"]["kind"] == "est"
+                            for m in models))
+        self.assertEqual(sorted(stats["est_cw"]), ["m-e", "m-f"])
 
     def test_trusted_legacy_survives_new_format_provenance_preserved(self):
         old = {"fetched": "2026-01-01", "models": [
@@ -2317,6 +2329,28 @@ class CloudSessionsTest(unittest.TestCase):
         self.assertIn("devin-abc", data["sessions"])
         self.assertEqual(data["sessions"]["devin-abc"]["src"], "cloud")
 
+    def test_sync_preserves_other_process_snapshots(self):
+        with mock.patch.object(cloud_sessions, "fetch_insights") as fetch, \
+             mock.patch.object(cloud_sessions.time, "time") as clock:
+            def sync(at, acus):
+                clock.return_value = at
+                fetch.return_value = [{**self.ITEM, "acus_consumed": acus}]
+                cloud_sessions.sync(path=self.cache, force=True)
+
+            sync(100, 1)
+            dashboard = dict(cloud_sessions._mem)
+            sync(200, 2)  # sampler writes while the dashboard still has the first snapshot
+            cloud_sessions._mem.update(dashboard)
+            sync(300, 3)
+            expected = [[100, 1], [200, 2], [300, 3]]
+            self.assertEqual(cloud_sessions.entries()["cloud:devin-abc"]["acus_snap"], expected)
+            cloud_sessions._mem.update(dashboard)
+            fetch.side_effect = RuntimeError("offline")
+            cloud_sessions.sync(path=self.cache, force=True)
+            sessions, stamp, error = cloud_sessions.load(self.cache)
+            self.assertEqual((stamp, error), (300, "offline"))
+            self.assertEqual(sessions["devin-abc"]["acus_snap"], expected)
+
     def test_sync_failure_keeps_last_good_and_records_error(self):
         with mock.patch.object(cloud_sessions, "fetch_insights", return_value=[self.ITEM]):
             cloud_sessions.sync(path=self.cache, force=True)
@@ -2378,6 +2412,21 @@ class CloudSessionsTest(unittest.TestCase):
         self.assertAlmostEqual(per["dacu"], 20.0)
         self.assertAlmostEqual(per["pct"], 10.0)
         self.assertAlmostEqual(per["est_usd"], 2.0)         # 10% × ($1 / 5%)
+
+    def test_empirical_session_shares_respect_each_window_cap(self):
+        samples = [(t, None, w, None, 9999) for t, w in
+                   [(100, 100), (200, 95), (300, 93), (400, 93), (500, 88)]]
+        sessions = {
+            "cloud:a": self._cloud_entry("a", [[100, 0], [200, 10], [300, 25], [400, 35]]),
+            "cloud:b": self._cloud_entry("b", [[100, 0], [300, 5]]),
+            "cli:s": {"daily": [{"model": "m", "usage": [{"at": t} for t in (250, 350, 450)]}]},
+        }
+        est = cloud_sessions.drain_estimates(samples, sessions, lambda *_: ("m", 1.0))
+        # 5% calibration, 2% split 3:1, zero in the flat window, 5% local.
+        self.assertEqual(est["cloud_pct"], 7)
+        self.assertEqual(est["per_session"]["a"]["pct"], 6.5)
+        self.assertEqual(est["per_session"]["b"]["pct"], 0.5)
+        self.assertAlmostEqual(est["residual_usd"], 7 * 3 / 5)
 
     def test_drain_estimates_residual_fallback(self):
         # two windows, different local-cost density; no cloud-only window means

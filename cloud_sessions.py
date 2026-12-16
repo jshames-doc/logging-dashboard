@@ -202,25 +202,19 @@ def _lock_file(fd):
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
-def save(path=CLOUD_CACHE_PATH, lock_timeout=5.0):
-    """Persist _mem under the same lock discipline as quota_history.json
-    (persistent .lock file, never unlinked; atomic tmp + replace). Logs to
-    stderr on failure — the sampler runs under pythonw, so prints there die
-    silently, but a lost save means lost acus_snap history."""
+def _save_sync(path, items, error, lock_timeout=5.0):
+    """Apply a fetch under _lock, serializing disk read/modify/write with the sampler."""
     path = Path(path)
-    with _lock:  # _mem is only consistent under the lock; reentrant for sync()
-        payload = {"last_sync": _mem["last_sync"], "error": _mem["error"],
-                   "sessions": _mem["sessions"] or {}}
     lock = path.with_suffix(".lock")
     deadline = time.monotonic() + lock_timeout
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         fd = os.open(str(lock), os.O_CREAT | os.O_RDWR, 0o600)
     except OSError:
-        return False
+        fd = None
     ok, locked = False, False
     try:
-        while True:
+        while fd is not None:
             try:
                 _lock_file(fd)
                 locked = True
@@ -230,6 +224,22 @@ def save(path=CLOUD_CACHE_PATH, lock_timeout=5.0):
                     break
                 time.sleep(0.05)
         if locked:
+            # Another process may have recorded ACUs since our last fetch.
+            # Even a failed fetch must preserve its last-good session list.
+            sessions, stamp, _ = load(path)
+            if stamp is not None and stamp >= (_mem["last_sync"] or 0):
+                _mem.update(sessions=sessions, last_sync=stamp)
+        # Keep serving fresh results in memory even if persistence is unavailable.
+        if error is None:
+            stamp = int(time.time())
+            prev = _mem["sessions"]
+            _mem["sessions"] = {
+                str(i["session_id"]): normalize(i, prev.get(str(i["session_id"])), stamp)
+                for i in items if isinstance(i, dict) and i.get("session_id")}
+            _mem["last_sync"] = stamp
+        _mem["error"] = error
+        if locked:
+            payload = {k: _mem[k] for k in ("last_sync", "error", "sessions")}
             try:
                 tmp = path.with_suffix(".tmp")
                 tmp.write_text(json.dumps(payload), encoding="utf-8")
@@ -238,7 +248,8 @@ def save(path=CLOUD_CACHE_PATH, lock_timeout=5.0):
             except OSError:
                 pass
     finally:
-        os.close(fd)
+        if fd is not None:
+            os.close(fd)
     if not ok:
         try:
             print(f"cloud_sessions: could not save {path}", file=sys.stderr)
@@ -279,21 +290,13 @@ def sync(path=CLOUD_CACHE_PATH, force=False):
         if not force and _mem["last_sync"] and now - _mem["last_attempt"] < SYNC_TTL:
             return status()
         _mem["last_attempt"] = now
+    error = None
     try:
         items = fetch_insights(cfg)
     except Exception as e:  # surfaced via cloud.error; last-good sessions stay
-        with _lock:
-            _mem["error"] = str(e)
-            save(path)
-            return status()
-    stamp = int(time.time())
+        items, error = None, str(e)
     with _lock:
-        prev = _mem["sessions"]
-        _mem["sessions"] = {
-            str(i["session_id"]): normalize(i, prev.get(str(i["session_id"])), stamp)
-            for i in items if isinstance(i, dict) and i.get("session_id")}
-        _mem["last_sync"], _mem["error"] = stamp, None
-        save(path)
+        _save_sync(path, items, error)
         return status()
 
 
@@ -319,7 +322,7 @@ def drain_estimates(samples, sessions, cost_fn, from_day=None, to_day=None, hidd
       and the delta minus it — used to exclude non-local drain from the
       allowance's denominator (local cost stays the numerator, so only spend
       attributable to local usage is priced).
-    - per_session est_usd: when calibrated, session ΔACU × %/ACU × implied $/%;
+    - per_session est_usd: when calibrated, ACU share of each capped cloud drop × implied $/%;
       otherwise the plan's fallback — each window's residual ($ value of the drop
       beyond local cost) split across cloud sessions ∝ ΔACU. Estimate only.
 
@@ -388,8 +391,9 @@ def drain_estimates(samples, sessions, cost_fn, from_day=None, to_day=None, hidd
             if ds[i] <= 0 or tot[i] <= 0:
                 continue
             if ppa:
-                est += ds[i] * ppa * (implied_adj or 0)
-                pct += ds[i] * ppa
+                share = cloud_pct_w[i] * ds[i] / tot[i]
+                est += share * (implied_adj or 0)
+                pct += share
             elif implied:
                 est += max(0.0, w[2] * implied - local[i]) * ds[i] / tot[i]
         if any(ds):
