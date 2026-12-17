@@ -138,6 +138,18 @@
   Details aggregate all rows for that session from `state.rows`, independent of table filters; unpriced models make the cost partial.
   Shows an Avg TPS stat and a per-model TPS column (token-weighted; "—" when no response had measurable speed).
   The dialog and model-filter unit tests use Node.js with a mocked DOM.
+- **Session X-ray** (Summary / X-ray toggle `#session-views` in the details dialog, local sessions only):
+  `GET /api/session?src=&id=` (`server.session_xray` -> `session_turns`) re-opens that session's source DB read-only
+  and returns its individual deduplicated requests (`turns`), priced per request at serve time with the long-prompt tier
+  applied, ordered by `metadata.created_at`; the same parsing/timing rules as `aggregate_session` (so turn sums reconcile
+  with the model rows). Each turn carries `at, model, request_id, input, cache_write, cached, output, long, cache_break,
+  ttft, total, gen_ms, tps, price, price_model`; `cache_break` flags a turn whose `cached` fell below half the previous
+  same-model turn's (cache invalidation / compaction). The UI is lazy-loaded on first X-ray click, cached per opened
+  session (`xray.turns`), and reset on every `showSession`; it renders summary stats (turns, cost, costliest turn,
+  cache breaks, long-prompt turns, peak prompt), a context-growth bar chart (cached vs new input per turn, 100K threshold
+  line, cache-break markers, long-prompt outline) and a turn table with cumulative cost; clicking/Enter on a turn expands
+  its raw metrics. Unpriced turns are excluded from cost with a note; cloud sessions hide the toggle. Errors (missing
+  DB, cloud, unknown session) return 404 `{error}` and render a note.
 - Column picker: **Columns** dropdown in the filter bar toggles `#tbl` columns (`COLS`/`CELLS` maps in `app.js`;
   `state.hiddenCols` persisted in localStorage `ledger.cols`, all visible by default, at least one column stays shown).
   Dropdown rows drag to reorder (`state.colOrder` -> `ledger.colOrder`; `applyOrder` re-appends the `th`s, body cells

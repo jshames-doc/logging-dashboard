@@ -273,6 +273,84 @@ def aggregate_session(conn, session_id, fallback_model=""):
             sorted(daily.values(), key=lambda a: (a["day"], a["model"])))
 
 
+def session_turns(conn, session_id, fallback_model=""):
+    """Session X-ray: the individual deduplicated, priced requests of one session,
+    ordered by request time. Mirrors aggregate_session's parsing, dedupe and
+    timing rules so turn totals reconcile with the session's model rows.
+    cache_break marks a turn whose cache read fell below half the previous
+    same-model turn's (a cache invalidation or compaction that re-wrote the
+    prompt)."""
+    seen, turns = set(), []
+    for rid, mid, gm, metrics, iso, node_ts in conn.execute(ASSISTANT_SQL, (session_id,)):
+        if not metrics:
+            continue
+        key = rid or mid
+        if key is not None and key in seen:
+            continue
+        try:
+            m = json.loads(metrics)
+            created = parse_ts(iso, node_ts)
+            inp, cw = m.get("input_tokens") or 0, m.get("cache_creation_tokens") or 0
+            out, cr = m.get("output_tokens") or 0, m.get("cache_read_tokens") or 0
+            if not all(isinstance(v, (int, float)) for v in (inp, cw, out, cr)):
+                continue
+        except (TypeError, ValueError, AttributeError, OverflowError, OSError):
+            continue
+        if key is not None:
+            seen.add(key)
+        name = gm or fallback_model or "unknown"
+        parts = {"input": inp, "output": out, "cache_write": cw, "cache_read": cr}
+        long = inp + cw + cr > LONG_PROMPT_TOKENS
+        label, usd = cost(name, parts, parts if long else None)
+        ttft = m.get("ttft_ms")
+        tot = m.get("total_time_ms")
+        ttft = ttft if isinstance(ttft, (int, float)) and ttft > 0 else None
+        tot = tot if isinstance(tot, (int, float)) and tot > 0 else None
+        gen_ms = None
+        if out > 0 and tot is not None:
+            streamed = tot - ttft if ttft is not None and ttft < tot else None
+            gen_ms = streamed if streamed is not None and streamed >= out * MIN_MS_PER_TOKEN else tot
+        turns.append({"at": created, "model": name, "request_id": rid or mid,
+                      "input": inp + cw, "cache_write": cw, "cached": cr, "output": out,
+                      "long": long, "cache_break": False,
+                      "ttft": round(ttft) if ttft is not None else None,
+                      "total": round(tot) if tot is not None else None,
+                      "gen_ms": round(gen_ms, 1) if gen_ms is not None else None,
+                      "tps": round(out * 1000.0 / gen_ms, 1) if gen_ms else None,
+                      "price": usd, "price_model": label})
+    turns.sort(key=lambda t: t["at"])
+    for prev, t in zip(turns, turns[1:]):
+        if prev["model"] == t["model"] and prev["cached"] > 0 and t["cached"] < prev["cached"] * 0.5:
+            t["cache_break"] = True
+    return turns
+
+
+def session_xray(src, session_id, sources=None):
+    """Per-request timeline for one session, read live from its source database.
+    src matches a DB_SOURCES label (empty = search every configured DB); cloud
+    sessions have no token metrics. Returns {'error': ...} when the source is
+    unknown, cloud, or unreadable."""
+    if src == "cloud":
+        return {"error": "cloud sessions have no per-request token metrics"}
+    candidates = [(label, Path(path)) for label, path in (DB_SOURCES if sources is None else sources)
+                  if (not src or label == src) and Path(path).exists()]
+    if not candidates:
+        return {"error": "source database unavailable"}
+    for label, path in candidates:
+        try:
+            conn = connect(path)
+            try:
+                row = conn.execute("SELECT model FROM sessions WHERE id = ?", (session_id,)).fetchone()
+                turns = session_turns(conn, session_id, (row[0] if row else "") or "")
+            finally:
+                conn.close()
+        except sqlite3.Error:
+            continue
+        if turns or row is not None:
+            return {"id": session_id, "src": label, "turns": turns, "generated": int(time.time())}
+    return {"error": "session not found in source database"}
+
+
 def with_price(m):
     """Price and TPS are computed at serve time from the cached parts, so price updates need no cache rebuild."""
     cw = m.get("cache_write", 0)
@@ -1012,6 +1090,13 @@ class Handler(SimpleHTTPRequestHandler):
             return self._presence()
         if self.path.startswith("/api/pricing"):
             return self._json(pricing.snapshot())
+        if self.path.startswith("/api/session"):
+            q = parse_qs(urlsplit(self.path).query)
+            sid = q.get("id", [""])[0]
+            if not sid:
+                return self._json({"error": "id is required"}, 400)
+            res = session_xray(q.get("src", [""])[0], sid)
+            return self._json(res, 404 if "error" in res else 200)
         if self.path.startswith("/api/allowance"):
             q = parse_qs(urlsplit(self.path).query)
             quota()  # land a fresh sample before measuring

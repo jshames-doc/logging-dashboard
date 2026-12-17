@@ -234,6 +234,82 @@ class AggregationTest(DBFixture):
         self.assertEqual((m["messages"], m["input"], m["output"]), (3, 7, 7))
 
 
+class SessionXrayTest(DBFixture):
+    def add(self, sid, nodes):
+        c = sqlite3.connect(self.db)
+        c.executemany("INSERT INTO message_nodes (session_id,node_id,chat_message,created_at) VALUES (?,?,?,?)",
+                      [(sid, i, n, 100 + i) for i, n in enumerate(nodes)])
+        c.commit()
+        c.close()
+
+    def test_turns_dedupe_price_and_timing_match_aggregates(self):
+        turns = server.session_turns(self.conn, "s1", "fallback-model")
+        self.assertEqual([t["request_id"] for t in turns], ["r1", "r2", "r3"])
+        t0, t1, t2 = turns
+        self.assertEqual((t0["at"], t0["model"], t0["input"], t0["cache_write"], t0["cached"], t0["output"]),
+                         (101, "model-a", 104, 100, 1000, 10))
+        self.assertEqual((t0["ttft"], t0["total"], t0["gen_ms"], t0["tps"]), (100, 140, 40.0, 250.0))
+        self.assertEqual((t1["ttft"], t1["total"], t1["gen_ms"], t1["tps"]), (100, 150, 50.0, 100.0))
+        self.assertEqual(t2["model"], "model-a")
+        self.assertIsNone(t2["ttft"])
+        self.assertIsNone(t2["tps"])
+        self.assertFalse(t0["long"])
+        self.assertFalse(t0["cache_break"])
+        self.assertIsNone(t0["price"])  # model-a has no published rate
+        self.add("s6", [msg("assistant", "f1", "f1", None, inp=1, out=1, tot=10)])
+        self.assertEqual(server.session_turns(self.conn, "s6", "fallback-model")[0]["model"], "fallback-model")
+        agg = {m["model"]: m for m in server.aggregate_session(self.conn, "s1")[0]}
+        for name, m in agg.items():
+            mine = [t for t in turns if t["model"] == name]
+            self.assertEqual(sum(t["input"] for t in mine), m["input"])
+            self.assertEqual(sum(t["cached"] for t in mine), m["cached"])
+            self.assertEqual(sum(t["output"] for t in mine), m["output"])
+
+    def test_turns_priced_with_long_prompt_tier(self):
+        self.add("s3", [
+            msg("assistant", "h1", "h1", "claude-haiku-5-5", inp=10, out=100, cw=1_000, cr=50_000),
+            msg("assistant", "h2", "h2", "claude-haiku-5-5", inp=20, out=200, cw=2_000, cr=150_000),
+        ])
+        t1, t2 = server.session_turns(self.conn, "s3")
+        r, lr = pricing.RATES["Claude Haiku 5.5"], pricing.LONG_RATES["Claude Haiku 5.5"]
+        self.assertFalse(t1["long"])
+        self.assertTrue(t2["long"])
+        self.assertEqual((t1["price_model"], t2["price_model"]), ("Claude Haiku 5.5", "Claude Haiku 5.5"))
+        self.assertAlmostEqual(t1["price"], (10 * r[0] + 100 * r[1] + 1_000 * r[2] + 50_000 * r[3]) / 1e6)
+        self.assertAlmostEqual(t2["price"], (20 * lr[0] + 200 * lr[1] + 2_000 * lr[2] + 150_000 * lr[3]) / 1e6)
+
+    def test_cache_breaks_flag_same_model_drops_only(self):
+        self.add("s4", [
+            msg("assistant", "c1", "c1", "model-a", inp=1, out=1, cw=100, cr=0, tot=10),
+            msg("assistant", "c2", "c2", "model-a", inp=1, out=1, cw=100, cr=1000, tot=10),   # first cached read
+            msg("assistant", "c3", "c3", "model-a", inp=1, out=1, cw=50, cr=900, tot=10),    # above half
+            msg("assistant", "c4", "c4", "model-a", inp=1, out=1, cw=900, cr=300, tot=10),   # below half -> break
+            msg("assistant", "c5", "c5", "model-b", inp=1, out=1, cw=10, cr=10, tot=10),     # model switch
+            msg("assistant", "c6", "c6", "model-b", inp=1, out=1, cw=100, cr=4, tot=10),     # same model -> break
+        ])
+        turns = server.session_turns(self.conn, "s4")
+        self.assertEqual([t["cache_break"] for t in turns], [False, False, False, True, False, True])
+
+    def test_turn_tps_plausibility_floor(self):
+        self.add("s5", [
+            msg("assistant", "p1", "p1", "model-a", inp=1, out=50, tot=4201, ttft=4200),  # non-streamed -> total
+            msg("assistant", "p2", "p2", "model-a", inp=1, out=4, tot=120, ttft=100),     # streamed -> gen 20 ms
+        ])
+        t1, t2 = server.session_turns(self.conn, "s5")
+        self.assertEqual((t1["gen_ms"], t1["tps"]), (4201, round(50 * 1000.0 / 4201, 1)))
+        self.assertEqual((t2["gen_ms"], t2["tps"]), (20.0, 200.0))
+
+    def test_xray_resolves_source_and_reports_errors(self):
+        res = server.session_xray("cli", "s1", sources=[("cli", self.db)])
+        self.assertEqual(res["src"], "cli")
+        self.assertEqual(len(res["turns"]), 3)
+        self.assertIn("error", server.session_xray("cloud", "s1", sources=[("cli", self.db)]))
+        self.assertIn("error", server.session_xray("missing", "s1", sources=[("cli", self.db)]))
+        self.assertIn("error", server.session_xray("cli", "nope", sources=[("cli", self.db)]))
+        self.assertIn("error", server.session_xray("cli", "s1", sources=[("cli", Path(self.tmp.name) / "gone.db")]))
+        self.assertEqual(server.session_xray("", "s1", sources=[("other", self.db)])["src"], "other")
+
+
 class MultiDBTest(unittest.TestCase):
     def _mk(self, folder, sid, model, wd):
         db = Path(self.tmp.name) / folder / "sessions.db"
@@ -605,6 +681,109 @@ assert.equal(element("session-title").textContent, 'Untitled');
 assert.ok(element("session-stats").innerHTML.includes('0.0%'));
 assert.ok(!element("session-stats").innerHTML.includes('NaN'));
 assert.ok(element("session-cost-note").textContent.includes('No published rates'));
+""")
+
+    def test_session_xray_timeline_chart_and_expansion(self):
+        self.run_script(r"""
+(async () => {
+context.URLSearchParams = URLSearchParams;
+const turns = [
+  { at: 1700000000, model: "claude-sonnet-4-6", request_id: "r1", input: 1100, cache_write: 100,
+    cached: 1000, output: 10, long: false, cache_break: false, ttft: 100, total: 140, gen_ms: 40,
+    tps: 250, price: 0.01, price_model: "Claude Sonnet 4.6" },
+  { at: 1700000060, model: "claude-sonnet-4-6", request_id: "r2", input: 120000, cache_write: 20000,
+    cached: 100000, output: 500, long: true, cache_break: true, ttft: 200, total: 5200, gen_ms: 5000,
+    tps: 100, price: 0.25, price_model: "Claude Sonnet 4.6" },
+  { at: 1700000120, model: "unpriced-model", request_id: "r3", input: 10, cache_write: 0,
+    cached: 0, output: 5, long: false, cache_break: false, ttft: null, total: null, gen_ms: null,
+    tps: null, price: null, price_model: null },
+];
+vm.runInContext(`
+  state.rows = [{ id: 's1', src: 'cli', title: 'X-ray me', workspace: 'w', created: 100, last_activity: 200,
+    model: 'claude-sonnet-4-6', messages: 3, input: 120110, output: 515, cached: 101000, price: 0.26,
+    price_model: 'Claude Sonnet 4.6', first: 100, last: 200 }];
+`, context);
+const urls = [];
+context.fetch = (url) => { urls.push(url); return Promise.resolve({ ok: true, json: async () => ({ turns }) }); };
+vm.runInContext("showSession('s1', 'cli')", context);
+assert.equal(element("session-views").hidden, false);
+assert.equal(element("sx-summary").classList.contains("on"), true);
+assert.equal(element("session-xray").hidden, true);
+assert.equal(element("session-breakdown").hidden, false);
+element("sx-xray").listeners.click();
+assert.equal(element("session-xray").hidden, false);
+assert.equal(element("session-meta").hidden, true);
+assert.equal(element("session-stats").hidden, true);
+assert.equal(element("session-breakdown").hidden, true);
+assert.equal(element("sx-xray").classList.contains("on"), true);
+assert.equal(urls.length, 1);
+assert.ok(urls[0].startsWith("/api/session?"));
+assert.ok(urls[0].includes("id=s1"));
+assert.ok(urls[0].includes("src=cli"));
+await new Promise((r) => setTimeout(r, 10));
+const stats = element("xray-stats").innerHTML;
+assert.ok(stats.includes("Costliest turn · #2"));
+assert.ok(stats.includes("$0.2500"));
+assert.ok(stats.includes("Est. cost · partial"));
+assert.ok(stats.includes("Cache breaks"));
+assert.ok(stats.includes("Long-prompt turns"));
+assert.ok(stats.includes("220K"));  // peak prompt
+assert.ok(element("xray-note").textContent.includes("1 of 3 turns use models without published rates"));
+assert.equal(element("xray-chart").hidden, false);
+const plot = element("xray-plot").innerHTML;
+assert.ok(plot.includes("xray-thresh"));
+assert.ok(plot.includes("xray-mark break"));
+assert.ok(plot.includes("xray-col long"));
+assert.ok(plot.includes("xray-seg ca"));
+const rowsHtml = element("xray-rows").innerHTML;
+assert.ok(rowsHtml.includes('data-n="1"'));
+assert.ok(rowsHtml.includes('data-n="2"'));
+assert.ok(rowsHtml.includes("cache break"));
+assert.ok(rowsHtml.includes("tag hot"));
+assert.ok(rowsHtml.includes("unpriced-model"));
+assert.ok(rowsHtml.includes("$0.2600"));  // cumulative cost after turn 2
+// expand turn 2 to show raw metrics
+const row2 = { dataset: { n: "2" } };
+element("xray-rows").listeners.click({ target: { closest: () => row2 } });
+assert.ok(element("xray-rows").innerHTML.includes("xray-detail"));
+assert.ok(element("xray-rows").innerHTML.includes("long-prompt tier"));
+assert.ok(element("xray-rows").innerHTML.includes("5,200 ms"));
+// collapse via keyboard
+let prevented = false;
+element("xray-rows").listeners.keydown({ target: { closest: () => row2 }, key: "Enter", preventDefault() { prevented = true; } });
+assert.equal(prevented, true);
+assert.ok(!element("xray-rows").innerHTML.includes("xray-detail"));
+// switching back to Summary restores the summary sections without refetching
+element("sx-summary").listeners.click();
+assert.equal(element("session-xray").hidden, true);
+assert.equal(element("session-meta").hidden, false);
+assert.equal(element("session-breakdown").hidden, false);
+assert.equal(urls.length, 1);
+// error state
+context.fetch = () => Promise.resolve({ ok: false, json: async () => ({ error: "source database unavailable" }) });
+vm.runInContext(`
+  state.rows.push({ id: 's2', src: 'cli', title: 'Broken', workspace: 'w', created: 100, last_activity: 200,
+    model: 'm', messages: 1, input: 1, output: 1, cached: 0, price: null, first: 100, last: 200 });
+  showSession('s2', 'cli');
+`, context);
+element("sx-xray").listeners.click();
+await new Promise((r) => setTimeout(r, 10));
+assert.ok(element("xray-note").textContent.includes("source database unavailable"));
+assert.equal(element("xray-chart").hidden, true);
+assert.equal(element("xray-rows").innerHTML, "");
+// cloud sessions hide the X-ray toggle and restore the summary sections
+vm.runInContext(`
+  state.rows.push({ id: 'c1', src: 'cloud', title: 'Cloud', workspace: 'o/r', created: 100,
+    last_activity: 200, model: '—', messages: 0, input: 0, output: 0, cached: 0, price: null,
+    first: 100, last: 200, status: 'finished' });
+  showSession('c1', 'cloud');
+`, context);
+assert.equal(element("session-views").hidden, true);
+assert.equal(element("session-xray").hidden, true);
+assert.equal(element("session-meta").hidden, false);
+assert.equal(element("session-stats").hidden, false);
+assert.equal(element("session-breakdown").hidden, true);
+})().catch((e) => { console.error(e); process.exit(1); });
 """)
 
     def test_session_identity_is_scoped_by_source(self):

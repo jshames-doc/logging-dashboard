@@ -261,6 +261,37 @@ td.num.in { color: var(--in); } td.num.out { color: var(--out); } td.num.ca { co
 .session-details .prices-foot p { margin: 0; }
 #session-cost-note { color: var(--ink-2); }
 
+/* session views + X-ray timeline */
+.session-views { display: flex; justify-content: flex-end; padding: 10px 22px 0; }
+.session-views[hidden] { display: none; }
+.session-xray { border-top: 1px solid var(--line-2); }
+.session-xray[hidden] { display: none; }
+.xray-note { margin: 0; padding: 12px 22px; font: 400 12px/1.55 var(--mono); color: var(--ink-2); }
+.xray-chart { padding: 12px 22px 8px; }
+.xray-chart .chart-plot { height: 150px; }
+.xray-chart-meta { font: 400 10px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.xray-col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column-reverse; position: relative; }
+.xray-bar { width: 100%; display: flex; flex-direction: column-reverse; }
+.xray-seg.ca { background: var(--ca); }
+.xray-seg.in { background: var(--in); }
+.xray-col.long .xray-bar { box-shadow: 0 0 0 1px var(--out); }
+.xray-mark { position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid transparent; }
+.xray-mark.break { border-top-color: var(--out); }
+.xray-thresh { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--out); pointer-events: none; z-index: 1; }
+.xray-thresh span { position: absolute; right: 0; top: -13px; font: 400 9px var(--mono); color: var(--out); }
+.chart-legend .lg i.thr { background: transparent; border-top: 1px dashed var(--out); height: 0; width: 12px; }
+.xray-table td:first-child { min-width: 0; max-width: none; white-space: nowrap; }
+.xray-row { cursor: pointer; }
+.xray-row:focus-visible { outline: 1px solid var(--in); outline-offset: -1px; }
+.xray-row.open td { background: rgba(236,228,212,.035); }
+.xray-detail td { background: var(--bg-2); white-space: normal; }
+.xray-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin: 0; padding: 10px 4px; }
+.xray-metrics dt { font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+.xray-metrics dd { margin: 3px 0 0; font: 400 12px var(--mono); overflow-wrap: anywhere; }
+.tag.brk { background: var(--out); }
+.tag.lng { background: var(--in); }
+.tag.hot { background: var(--ca); }
+
 /* report dialog */
 .report { width: min(1120px, 94vw); }
 .report-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 18px 10px; }
@@ -296,7 +327,7 @@ td.num.in { color: var(--in); } td.num.out { color: var(--out); } td.num.ca { co
 .chart-metrics { display: flex; gap: 6px; flex-shrink: 0; }
 .chart-metrics .btn { padding: 3px 9px; font-size: 10px; }
 .chart-metrics .btn.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.chart-plot { display: flex; align-items: flex-end; gap: 2px; height: 140px; }
+.chart-plot { display: flex; align-items: flex-end; gap: 2px; height: 140px; position: relative; }
 .chart-col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column-reverse; }
 .chart-seg { width: 100%; }
 .chart-x { display: flex; gap: 2px; margin-top: 5px; border-top: 1px solid var(--line); padding-top: 4px; }

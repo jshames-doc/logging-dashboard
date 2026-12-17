@@ -72,6 +72,12 @@
       </div>
       <button class="btn ghost close" id="session-close" aria-label="Close session details" autofocus>Close</button>
     </div>
+    <div class="session-views" id="session-views" hidden>
+      <div class="chart-metrics" role="group" aria-label="Session view">
+        <button id="sx-summary" class="btn ghost" type="button">Summary</button>
+        <button id="sx-xray" class="btn ghost" type="button" title="Per-request timeline: where the tokens and cost went">X-ray</button>
+      </div>
+    </div>
     <div class="session-body">
       <dl class="session-meta" id="session-meta"></dl>
       <div class="session-stats" id="session-stats"></div>
@@ -95,6 +101,37 @@
               </tr>
             </thead>
             <tbody id="session-models"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="session-xray" id="session-xray" hidden>
+        <div class="session-stats" id="xray-stats"></div>
+        <p class="xray-note" id="xray-note" hidden></p>
+        <div class="xray-chart" id="xray-chart" hidden>
+          <div class="chart-head">
+            <div class="chart-legend" id="xray-legend"></div>
+            <span class="xray-chart-meta" id="xray-chart-meta"></span>
+          </div>
+          <div class="chart-plot" id="xray-plot"></div>
+          <div class="chart-x" id="xray-x"></div>
+        </div>
+        <div class="session-table xray-table">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Time</th>
+                <th>Model</th>
+                <th class="num" title="Prompt = input + cache write + cache read">Prompt</th>
+                <th class="num" title="Cache read ÷ prompt">Cache hit</th>
+                <th class="num">Output</th>
+                <th class="num" title="Time to first token">TTFT</th>
+                <th class="num" title="Output tokens ÷ generation time">TPS</th>
+                <th class="num">Cost</th>
+                <th class="num" title="Running total of priced turns in chronological order">Cum. cost</th>
+              </tr>
+            </thead>
+            <tbody id="xray-rows"></tbody>
           </table>
         </div>
       </div>

@@ -306,6 +306,8 @@ function applyView() {
 }
 
 let sessionOpener = null;
+const xray = { key: null, id: "", src: "", turns: null, error: null, loading: false, view: "summary",
+  seq: 0, expanded: new Set(), cloud: false };
 
 const detail = (label, value, cls = "") => `<div class="${cls}"><dt>${label}</dt><dd>${value}</dd></div>`;
 const stat = (label, value, cls = "", title = "") =>
@@ -321,6 +323,14 @@ function openSessionDetails(opener) {
    stats for API-reported status, PRs, on-demand spend, ACUs and the ~est.
    quota-drain attribution. */
 function showCloudSession(session, opener) {
+  xray.cloud = true;
+  xray.key = null;
+  xray.turns = null;
+  xray.error = null;
+  xray.loading = false;
+  xray.seq++;
+  $("session-views").hidden = true;
+  setSessionView("summary");
   const status = [session.status, session.status_detail].filter(Boolean).join(" · ") || "—";
   const prs = (session.pull_requests || []).filter((p) => p && p.pr_url).map((p) =>
     `<a href="${esc(p.pr_url)}" target="_blank" rel="noopener">${esc(p.pr_url.replace(/^https?:\/\//, ""))}</a>${p.pr_state ? ` <span class="tag">${esc(p.pr_state)}</span>` : ""}`);
@@ -364,6 +374,17 @@ function showSession(id, src = "", opener = null) {
   if (!models.length) return;
   const session = models[0];
   if (session.src === "cloud") return showCloudSession(session, opener);
+  xray.cloud = false;
+  xray.key = JSON.stringify([src || "", id]);
+  xray.id = id;
+  xray.src = src || "";
+  xray.turns = null;
+  xray.error = null;
+  xray.loading = false;
+  xray.expanded = new Set();
+  xray.seq++;
+  $("session-views").hidden = false;
+  setSessionView("summary");
   const latest = models.reduce((a, b) => (b.last > a.last ? b : a), models[0]);
   const totals = models.reduce((a, r) => ({
     messages: a.messages + r.messages, input: a.input + r.input,
@@ -416,6 +437,166 @@ function showSession(id, src = "", opener = null) {
     : `${unpriced ? `Partial estimate: ${unpriced} model${unpriced === 1 ? "" : "s"} without published rates excluded. ` : ""}Estimated USD at configured model rates; not an invoice.`;
   openSessionDetails(opener);
 }
+
+function setSessionView(view) {
+  const isXray = view === "xray" && !xray.cloud;
+  xray.view = isXray ? "xray" : "summary";
+  $("sx-summary").classList.toggle("on", !isXray);
+  $("sx-xray").classList.toggle("on", isXray);
+  $("session-meta").hidden = isXray;
+  $("session-stats").hidden = isXray;
+  $("session-breakdown").hidden = xray.cloud || isXray;
+  $("session-xray").hidden = !isXray;
+  if (isXray) loadXray();
+}
+
+async function loadXray() {
+  if (!xray.key || xray.turns || xray.loading) return;
+  const seq = ++xray.seq;
+  xray.loading = true;
+  xray.error = null;
+  renderXray();
+  try {
+    const p = new URLSearchParams({ id: xray.id });
+    if (xray.src) p.set("src", xray.src);
+    const d = await (await fetch("/api/session?" + p)).json();
+    if (seq !== xray.seq) return;
+    if (d.error) { xray.error = d.error; xray.turns = null; }
+    else xray.turns = Array.isArray(d.turns) ? d.turns : [];
+  } catch (e) {
+    if (seq !== xray.seq) return;
+    xray.error = e.message || "request failed";
+  } finally {
+    if (seq === xray.seq) { xray.loading = false; renderXray(); }
+  }
+}
+
+function xrayTurnRow(r, costliest) {
+  const open = xray.expanded.has(r.n);
+  const tags = [
+    r.cache_break ? `<span class="tag brk" title="Cache read fell below half the previous same-model turn — invalidation or compaction re-wrote the prompt">cache break</span>` : "",
+    r.long ? `<span class="tag lng" title="Prompt over 100K tokens — long-prompt pricing tier where the model has one">long</span>` : "",
+    costliest && r.n === costliest.n ? `<span class="tag hot" title="Costliest turn in this session">top</span>` : "",
+  ].join("");
+  const t = new Date(r.at * 1000);
+  const time = t.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const row = `<tr class="xray-row${open ? " open" : ""}" data-n="${r.n}" tabindex="0" aria-expanded="${open}">
+    <td class="num">${r.n}${tags}</td>
+    <td class="dt" title="${esc(t.toLocaleString())}">${esc(time)}</td>
+    <td class="model">${esc(r.model)}</td>
+    <td class="num in">${fmt.format(r.prompt)}</td>
+    <td class="num ca">${r.hit == null ? "—" : r.hit.toFixed(1) + "%"}</td>
+    <td class="num out">${fmt.format(r.output)}</td>
+    <td class="num">${fmtTtft(r.ttft)}</td>
+    <td class="num">${r.tps == null ? "—" : r.tps.toFixed(1)}</td>
+    <td class="num price" title="${esc(r.price_model || "no published rate")}">${r.price == null ? "—" : fmtPrice(r.price)}</td>
+    <td class="num price">${fmtPrice(r.cum)}</td>
+  </tr>`;
+  if (!open) return row;
+  const metric = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  return row + `<tr class="xray-detail"><td colspan="10"><dl class="xray-metrics">
+    ${metric("Request", esc(r.request_id || "—"))}
+    ${metric("Input (non-cached)", fmt.format(r.input - r.cache_write))}
+    ${metric("Cache write", fmt.format(r.cache_write))}
+    ${metric("Cache read", fmt.format(r.cached))}
+    ${metric("Output", fmt.format(r.output))}
+    ${metric("TTFT", r.ttft == null ? "—" : fmt.format(r.ttft) + " ms")}
+    ${metric("Total time", r.total == null ? "—" : fmt.format(r.total) + " ms")}
+    ${metric("Generation time", r.gen_ms == null ? "—" : fmt.format(r.gen_ms) + " ms")}
+    ${metric("Pricing", r.price_model ? `${r.long ? "long-prompt tier" : "base rates"} · ${esc(r.price_model)}` : "unpriced model")}
+  </dl></td></tr>`;
+}
+
+function renderXray() {
+  const note = $("xray-note"), chart = $("xray-chart");
+  if (xray.loading) {
+    $("xray-stats").innerHTML = "";
+    $("xray-rows").innerHTML = "";
+    chart.hidden = true;
+    note.textContent = "Loading request timeline…";
+    note.hidden = false;
+    return;
+  }
+  const showMsg = (msg) => {
+    $("xray-stats").innerHTML = "";
+    $("xray-rows").innerHTML = "";
+    chart.hidden = true;
+    note.textContent = msg;
+    note.hidden = false;
+  };
+  if (xray.error) return showMsg(`Request timeline unavailable: ${xray.error}`);
+  const turns = xray.turns || [];
+  if (!turns.length) return showMsg("No per-request metrics recorded for this session.");
+  let cum = 0, unpriced = 0;
+  const rows = turns.map((t, i) => {
+    const prompt = t.input + t.cached;
+    if (t.price == null) unpriced++;
+    else cum += t.price;
+    return { ...t, n: i + 1, prompt, hit: prompt ? (t.cached / prompt) * 100 : null, cum };
+  });
+  const priced = rows.filter((r) => r.price != null);
+  const costliest = priced.length ? priced.reduce((a, b) => (b.price > a.price ? b : a)) : null;
+  const breaks = rows.filter((r) => r.cache_break);
+  const breakCost = breaks.reduce((a, r) => a + (r.price || 0), 0);
+  const longs = rows.filter((r) => r.long);
+  const maxPrompt = rows.reduce((m, r) => Math.max(m, r.prompt), 0);
+  $("xray-stats").innerHTML = [
+    stat("Turns", fmt.format(rows.length), "", "Deduplicated assistant requests in chronological order"),
+    stat(unpriced && priced.length ? "Est. cost · partial" : "Est. cost", priced.length ? fmtPrice(cum) : "—", "",
+         unpriced ? `${unpriced} unpriced turn${unpriced === 1 ? "" : "s"} excluded` : "Estimated USD at configured model rates; not an invoice"),
+    stat(costliest ? `Costliest turn · #${costliest.n}` : "Costliest turn", costliest ? fmtPrice(costliest.price) : "—", "",
+         costliest ? `${costliest.model} · ${new Date(costliest.at * 1000).toLocaleString()}` : "No priced turns"),
+    stat("Cache breaks", fmt.format(breaks.length), "", breaks.length
+      ? `Cache read fell below half the previous same-model turn. Est. cost on those turns: ${fmtPrice(breakCost)}`
+      : "No cache invalidation detected"),
+    stat("Long-prompt turns", fmt.format(longs.length), "", "Prompt over 100K tokens — billed at long-prompt rates where the model has one"),
+    stat("Peak prompt", compact.format(maxPrompt), "", "Largest prompt in the session (input + cache write + cache read)"),
+  ].join("");
+  if (unpriced) {
+    note.textContent = `${unpriced} of ${rows.length} turns use models without published rates and are excluded from cost.`;
+    note.hidden = false;
+  } else note.hidden = true;
+  chart.hidden = false;
+  $("xray-legend").innerHTML =
+    `<span class="lg"><i style="background:var(--ca)"></i>cached</span>` +
+    `<span class="lg"><i style="background:var(--in)"></i>new input</span>` +
+    `<span class="lg"><i style="background:var(--out)"></i>cache break</span>` +
+    `<span class="lg"><i class="thr"></i>100K long-prompt line</span>`;
+  $("xray-chart-meta").textContent = `Prompt tokens per turn · peak ${compact.format(maxPrompt)}`;
+  const thresh = maxPrompt > 100000 ? `<div class="xray-thresh" style="bottom:${100000 / maxPrompt * 100}%"><span>100K</span></div>` : "";
+  $("xray-plot").innerHTML = thresh + rows.map((r) => {
+    const h = maxPrompt ? r.prompt / maxPrompt * 100 : 0;
+    const cachedH = r.prompt ? r.cached / r.prompt * 100 : 0;
+    const title = `#${r.n} · ${r.model} · prompt ${fmt.format(r.prompt)} (hit ${r.hit == null ? "—" : r.hit.toFixed(1) + "%"}) · out ${fmt.format(r.output)} · ${r.price == null ? "—" : fmtPrice(r.price)}`;
+    return `<div class="xray-col${r.long ? " long" : ""}" title="${esc(title)}">
+      <div class="xray-bar" style="height:${h.toFixed(2)}%">
+        <div class="xray-seg ca" style="height:${cachedH.toFixed(2)}%"></div>
+        <div class="xray-seg in" style="height:${(100 - cachedH).toFixed(2)}%"></div>
+      </div>${r.cache_break ? `<span class="xray-mark break"></span>` : ""}
+    </div>`;
+  }).join("");
+  const step = Math.ceil(rows.length / 12);
+  $("xray-x").innerHTML = rows.map((r, i) => `<span>${i % step === 0 ? "#" + r.n : ""}</span>`).join("");
+  $("xray-rows").innerHTML = rows.map((r) => xrayTurnRow(r, costliest)).join("");
+}
+
+function toggleXrayTurn(n) {
+  xray.expanded.has(n) ? xray.expanded.delete(n) : xray.expanded.add(n);
+  renderXray();
+}
+$("xray-rows").addEventListener("click", (e) => {
+  const row = e.target.closest("tr.xray-row");
+  if (row) toggleXrayTurn(+row.dataset.n);
+});
+$("xray-rows").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const row = e.target.closest("tr.xray-row");
+  if (!row) return;
+  e.preventDefault();
+  toggleXrayTurn(+row.dataset.n);
+});
+$("sx-summary").addEventListener("click", () => setSessionView("summary"));
+$("sx-xray").addEventListener("click", () => setSessionView("xray"));
 
 $("rows").addEventListener("dblclick", (e) => {
   const row = e.target.closest("tr[data-session-id]");
