@@ -82,7 +82,13 @@ It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
   plans.
 - The **quota runway** strip under the header shows each quota meter as
   percentage used, plus its reset countdown. The widget updates on the page's
-  normal 20-second ping; countdowns tick locally.
+  normal 20-second ping; countdowns tick locally. Click a Daily or Weekly card
+  to open the **Quota history** chart: one bar per local date showing that
+  counter's last valid sample of the day (observations, not end-of-day totals).
+  Switch counters without refetching, pick any From/To range up to 90 days, or
+  page through with ←/→ 7 days. Days with no valid sample are marked, not
+  interpolated; a ↻ marks a date where the counter reset (the bar shows the new
+  cycle — hover the column for the old cycle's last reading).
 - **Double-click a row** (or focus it and press Enter) for full session details
   across all models, regardless of table filters.
 - In that dialog, the **X-ray** toggle (local sessions only) opens a
@@ -155,8 +161,9 @@ What you get:
 
 ## Background quota sampling (optional)
 
-Quota history is what makes the runway projection and the Allowance value
-estimate useful — both are only as good as their sample coverage. While the
+Quota history is what makes the runway projection, the Quota history chart,
+and the Allowance value estimate useful — they're only as good as their
+sample coverage. While the
 dashboard is open it checks quota at most every 5 minutes and records a sample
 whenever a value changes (unchanged values are re-recorded about every 10
 minutes so coverage stays continuous); to keep history accruing when
