@@ -1,6 +1,7 @@
 # Session Ledger (local Devin IDE token dashboard)
 
 - Run: `run.bat` (starts `python server.py` on http://127.0.0.1:8765 and opens the dashboard). `--no-browser` to skip opening.
+  `run.ps1` is the PowerShell equivalent.
   `server.open_dashboard` prefers the installed PWA: it finds the web-app shortcut the browser created in
   `%APPDATA%\...\Start Menu\Programs\Chrome Apps\Session Ledger.lnk` (also searched: machine Start Menu, Desktop) and
   launches it via `os.startfile`, so the app window opens instead of a browser tab; falls back to `webbrowser.open`.
@@ -184,6 +185,18 @@
   in app.js; the ping response feeds it and a 30 s ticker advances countdowns against `runway.generated`, not the client
   clock). The API/history values stay percent-remaining, but the runway cards display percent used (`100 - remaining`);
   their urgency colors still key off remaining.
+  The cards are buttons (`runwayCardEl`/`updateRunwayCard`): nodes persist across the ping/30 s re-renders (only
+  meter/val/reset contents update) so a focused card is never destroyed; the innerHTML `runwayCardHTML` path is the
+  DOM-less test fallback. Clicking one opens `#quota-history`: `GET /api/quota-history?from&to` re-reads the history
+  file (no provider call) and `server.quota_history_days` returns one bar per local date per counter — `used` =
+  100 - remaining of the latest in-day sample whose reset cycle hadn't ended by the day's cutoff (next local
+  midnight, or now for today); any recorded reset R with `t < R < cutoff` supersedes a sample (expired own-reset or
+  reset-less metadata contradicted by a known boundary), so a mid-day reset bar is post-reset and carries
+  `prev_used`/`reset_at` for the old cycle's last reading. No carrying across unsampled dates, no inferred zeros, no
+  forced monotonicity (top-ups lower used). Range: default last 7 dates, ≤ 90 days, `to` clamped to today,
+  fully-future/inverted/over-long ranges 400. The dialog toggles Daily/Weekly without refetching (both counters are
+  in the response), fetches on open and on Apply/Prev/Next/Last-7, and renders 0–100 % columns with no-sample,
+  explicit-0 %, reset (↻) and today markers; bars are per-day observations, not end-of-day totals.
 - Cloud sessions (`src: "cloud"`): `cloud_sessions.py` pulls Devin Cloud sessions via the v3 API as a third source.
   Auth = PAT (`cog_…`) + org id (`org-…`) from Settings -> Devin API; configured by env `DEVIN_API_TOKEN` / `DEVIN_ORG_ID`
   (optional `DEVIN_API_BASE`, default https://api.devin.ai) or gitignored `cloud_config.json` {token, org_id, api_base}

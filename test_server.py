@@ -8,7 +8,7 @@ import tempfile
 import threading
 import time
 import unittest
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -384,7 +384,7 @@ const document = {
   addEventListener(type, fn) { this[type] = fn; },
 };
 const context = vm.createContext({ document, Intl, fetch: () => new Promise(() => {}), setInterval: () => 0,
-  addEventListener: () => {}, EventSource: function () {}, navigator: { sendBeacon: () => {} } });
+  URLSearchParams, addEventListener: () => {}, EventSource: function () {}, navigator: { sendBeacon: () => {} } });
 vm.runInContext(fs.readFileSync("static/app.js", "utf8"), context);
 """
         result = subprocess.run(["node", "-e", setup + script], cwd=Path(__file__).parent,
@@ -615,6 +615,85 @@ vm.runInContext(`setRunway(${JSON.stringify({ ...bothUnknown, plan: null })})`, 
 assert.equal(element("runway").hidden, true);
 vm.runInContext(`setRunway(${JSON.stringify({ ...bothUnknown, error: "nope" })})`, context);
 assert.ok(element("runway").innerHTML.includes("Quota unavailable"));
+""")
+
+    def test_quota_history_dialog(self):
+        self.run_script(r"""
+(async () => {
+// DOM-capable elements for the stable runway-card path (the shared mock has
+// no createElement, so renderRunway falls back to innerHTML elsewhere)
+const mkEl = (tag) => ({
+  tagName: tag, className: "", type: "", title: "", textContent: "", innerHTML: "",
+  open: false, style: {}, listeners: {}, dataset: {}, children: [], attrs: {},
+  classList: { _s: new Set(), toggle(c, on) { on ? this._s.add(c) : this._s.delete(c); }, contains(c) { return this._s.has(c); } },
+  setAttribute(k, v) { this.attrs[k] = v; },
+  removeAttribute(k) { delete this.attrs[k]; },
+  addEventListener(t, fn) { this.listeners[t] = fn; },
+  appendChild(c) { this.children.push(c); return c; },
+  remove() { this.removed = true; },
+  contains(t) { return t === this; },
+  querySelectorAll() { return []; },
+  focus() { this.focused = true; },
+  showModal() { this.open = true; },
+  close() { this.open = false; },
+  getBoundingClientRect() { return { left: 0, top: 0, right: 800, bottom: 600 }; },
+});
+document.createElement = mkEl;
+const runway = element("runway");
+runway.children = [];
+runway.appendChild = function (c) { this.children.push(c); return c; };
+vm.runInContext(`
+  setRunway({ generated: 1000000, plan: "Pro", error: null,
+    history: { samples_24h: 1, samples_7d: 1, oldest: 999000, newest: 999000 },
+    daily: { remaining: 62, reset: 1008000, status: "ok" },
+    weekly: { remaining: 40, reset: 1604800, status: "flat" } });
+`, context);
+assert.equal(runway.children.length, 2);                 // stable card nodes, not innerHTML
+assert.equal(runway.children[0].tagName, "button");      // focusable history triggers
+assert.ok(runway.children[0].listeners.click);
+const resp = { from: "2026-12-14", to: "2026-12-20", today: "2026-12-20", generated: 1000000,
+  coverage: { samples: 3, first: 999000, last: 999900 },
+  days: [
+    { date: "2026-12-14",
+      daily: { used: 20, sampled_at: 999100, reset: 1999000, prev_used: null, reset_at: null, observed_at: 999100 },
+      weekly: { used: 55, sampled_at: 999100, reset: 2000000, prev_used: null, reset_at: null, observed_at: 999100 } },
+    { date: "2026-12-15",
+      daily: { used: 0, sampled_at: 999200, reset: 1999000, prev_used: null, reset_at: null, observed_at: 999200 },
+      weekly: { used: null, sampled_at: null, reset: null, prev_used: 80, reset_at: 999250, observed_at: 999240 } },
+    { date: "2026-12-16",
+      daily: { used: null, sampled_at: null, reset: null, prev_used: null, reset_at: null, observed_at: null },
+      weekly: { used: 60, sampled_at: 999300, reset: 2000000, prev_used: null, reset_at: null, observed_at: 999300 } },
+  ] };
+vm.runInContext(`
+  fetchCalls = [];
+  fetch = (u) => { fetchCalls.push(u); return Promise.resolve({ json: () => Promise.resolve(${JSON.stringify(resp)}) }); };
+`, context);
+const dailyCard = runway.children[0];
+dailyCard.listeners.click();                             // Daily card opens the dialog in daily mode
+assert.equal(element("quota-history").open, true);
+assert.equal(vm.runInContext("qh.mode", context), "daily");
+assert.equal(vm.runInContext("fetchCalls.length", context), 1);
+assert.ok(vm.runInContext("fetchCalls[0]", context).startsWith("/api/quota-history?"));
+await new Promise((r) => setTimeout(r, 30));
+let plot = element("qh-plot").innerHTML;
+assert.ok(plot.includes("qh-bar"));
+assert.ok(plot.includes("qh-zerolab"));                  // real 0% gets an explicit label
+assert.ok(plot.includes("qh-col miss"));                 // Dec 16 daily: no sample
+assert.ok(plot.includes("20% used"));                    // accessible details carry the value
+assert.ok(element("qh-x").innerHTML.includes('title="2026-12-14"'));
+assert.equal(element("qh-note").hidden, true);           // covered days exist -> no note
+element("qh-weekly").listeners.click();                  // mode switch reuses the response
+assert.equal(vm.runInContext("fetchCalls.length", context), 1);
+assert.ok(element("qh-weekly").classList.contains("on"));
+plot = element("qh-plot").innerHTML;
+assert.ok(plot.includes("qh-rmark"));                    // Dec 15 weekly reset marker
+assert.ok(plot.includes("60% used"));                    // weekly value differs from daily's
+element("qh-apply").listeners.click();                   // a range change does refetch
+assert.equal(vm.runInContext("fetchCalls.length", context), 2);
+await new Promise((r) => setTimeout(r, 30));
+element("quota-history").listeners.close();              // focus returns to the opening card
+assert.equal(dailyCard.focused, true);
+})().catch((e) => { console.error(e); process.exit(1); });
 """)
 
     def test_session_details_include_all_models_and_handle_unpriced_usage(self):
@@ -2622,6 +2701,143 @@ class CloudSessionsTest(unittest.TestCase):
         self.assertEqual(mixed["weekly_usd"], 20.0)                       # 10% est. cloud drain excluded
         self.assertEqual(mixed["cloud"]["cloud_pct"], 10.0)
         self.assertEqual(mixed["cloud"]["method"], "empirical")
+
+
+class QuotaHistoryTest(unittest.TestCase):
+    """quota_history_days buckets quota samples per local date per counter."""
+
+    def setUp(self):
+        # a fixed "now" at 15:00 local today keeps today's cutoff deterministic
+        self.today = date.today()
+        self.now = self._midnight(self.today) + 54000
+
+    def _midnight(self, d):
+        return int(datetime(d.year, d.month, d.day).timestamp())
+
+    def _run(self, samples, first, last):
+        return server.quota_history_days(samples, first.isoformat(), last.isoformat(), now=self.now)
+
+    def test_default_range_is_last_seven_days(self):
+        r = server.quota_history_days([], now=self.now)
+        self.assertEqual(len(r["days"]), 7)
+        self.assertEqual(r["days"][0]["date"], (self.today - timedelta(days=6)).isoformat())
+        self.assertEqual(r["days"][-1]["date"], self.today.isoformat())
+        self.assertEqual(r["today"], self.today.isoformat())
+        self.assertEqual(r["coverage"]["samples"], 0)
+
+    def test_validation_errors(self):
+        d = self.today.isoformat()
+        self.assertIn("error", server.quota_history_days([], "nope", d, now=self.now))
+        self.assertIn("error", server.quota_history_days([], d, (self.today - timedelta(days=1)).isoformat(), now=self.now))
+        self.assertIn("error", server.quota_history_days([], (self.today + timedelta(days=1)).isoformat(),
+                                                       (self.today + timedelta(days=3)).isoformat(), now=self.now))
+        self.assertIn("error", server.quota_history_days([], (self.today - timedelta(days=100)).isoformat(),
+                                                       d, now=self.now))
+
+    def test_to_clamped_at_today(self):
+        r = server.quota_history_days([], self.today.isoformat(),
+                                      (self.today + timedelta(days=5)).isoformat(), now=self.now)
+        self.assertNotIn("error", r)
+        self.assertEqual(r["to"], self.today.isoformat())
+        self.assertEqual(len(r["days"]), 1)
+
+    def test_latest_in_day_sample_wins_per_counter(self):
+        d = self.today - timedelta(days=1)
+        lo, hi = self._midnight(d), self._midnight(self.today)
+        samples = [(lo + 3600, 90, 70, hi + 3600, hi + 500000),
+                   (lo + 7200, 80, 60, hi + 3600, hi + 500000)]
+        day = self._run(samples, d, d)["days"][0]
+        self.assertEqual((day["daily"]["used"], day["daily"]["sampled_at"]), (20, lo + 7200))
+        self.assertEqual(day["daily"]["reset"], hi + 3600)
+        self.assertEqual(day["weekly"]["used"], 40)  # counters bucket independently
+
+    def test_midday_reset_shows_post_reset_and_previous_cycle(self):
+        d = self.today - timedelta(days=1)
+        lo, hi = self._midnight(d), self._midnight(self.today)
+        reset = lo + 10 * 3600
+        samples = [(lo + 3600, 80, 55, reset, hi + 500000),
+                   (lo + 7200, 75, 54, reset, hi + 500000),           # closing pre-reset obs
+                   (reset + 3600, 96, 53, hi + 86400, hi + 500000)]   # new daily cycle
+        day = self._run(samples, d, d)["days"][0]
+        self.assertEqual(day["daily"]["used"], 4)
+        self.assertEqual(day["daily"]["reset_at"], reset)
+        self.assertEqual(day["daily"]["prev_used"], 25)
+        self.assertEqual(day["daily"]["sampled_at"], reset + 3600)
+        self.assertEqual(day["weekly"]["used"], 47)   # no weekly reset that day
+        self.assertIsNone(day["weekly"]["reset_at"])
+
+    def test_reset_at_midnight_counts_on_the_new_day(self):
+        d0, d1 = self.today - timedelta(days=2), self.today - timedelta(days=1)
+        lo, mid, hi = self._midnight(d0), self._midnight(d1), self._midnight(self.today)
+        samples = [(lo + 3600, 80, 70, mid, hi + 500000),          # reset exactly at d0's end
+                   (mid + 3600, 95, 65, hi + 86400, hi + 500000)]
+        days = self._run(samples, d0, d1)["days"]
+        self.assertEqual(days[0]["daily"]["used"], 20)             # the reset doesn't erase d0's bar
+        self.assertIsNone(days[0]["daily"]["reset_at"])
+        self.assertEqual(days[1]["daily"]["used"], 5)
+        self.assertEqual(days[1]["daily"]["reset_at"], mid)        # marked on the day it opened
+        self.assertIsNone(days[1]["daily"]["prev_used"])
+
+    def test_expired_sample_is_missing_not_carried(self):
+        d = self.today - timedelta(days=1)
+        lo, hi = self._midnight(d), self._midnight(self.today)
+        samples = [(lo + 3600, 80, 55, lo + 36000, hi + 500000)]   # daily reset passed, none after
+        day = self._run(samples, d, d)["days"][0]
+        self.assertIsNone(day["daily"]["used"])
+        self.assertIsNone(day["daily"]["sampled_at"])
+        self.assertEqual(day["daily"]["observed_at"], lo + 3600)   # coverage is still reported
+        self.assertEqual(day["daily"]["prev_used"], 20)
+        self.assertEqual(day["daily"]["reset_at"], lo + 36000)
+        self.assertEqual(day["weekly"]["used"], 45)                # weekly had no reset
+
+    def test_zero_used_is_distinct_from_no_sample(self):
+        d0, d1 = self.today - timedelta(days=2), self.today - timedelta(days=1)
+        lo, hi = self._midnight(d0), self._midnight(self.today)
+        samples = [(lo + 3600, 100, 100, hi + 3600, hi + 500000)]
+        days = self._run(samples, d0, d1)["days"]
+        self.assertEqual(days[0]["daily"]["used"], 0)              # real 0%, not missing
+        self.assertIsNone(days[1]["daily"]["used"])                # nothing sampled
+
+    def test_today_uses_only_samples_up_to_now(self):
+        lo = self._midnight(self.today)
+        samples = [(lo + 3600, 80, 70, lo + 90000, lo + 500000),
+                   (self.now - 600, 70, 60, lo + 90000, lo + 500000),
+                   (self.now + 600, 1, 1, lo + 90000, lo + 500000)]  # beyond now: not today's bar
+        day = self._run(samples, self.today, self.today)["days"][0]
+        self.assertEqual(day["daily"]["used"], 30)
+        self.assertEqual(day["daily"]["sampled_at"], self.now - 600)
+
+    def test_no_carry_across_unsampled_dates(self):
+        d0, d1 = self.today - timedelta(days=2), self.today - timedelta(days=1)
+        lo, hi = self._midnight(d0), self._midnight(self.today)
+        samples = [(lo + 3600, 70, 70, hi + 50000, hi + 500000)]
+        days = self._run(samples, d0, d1)["days"]
+        self.assertEqual(days[0]["daily"]["used"], 30)
+        self.assertIsNone(days[1]["daily"]["used"])
+        self.assertIsNone(days[1]["daily"]["observed_at"])
+
+    def test_top_up_is_not_forced_monotonic(self):
+        d0, d1 = self.today - timedelta(days=2), self.today - timedelta(days=1)
+        lo0, lo1, hi = self._midnight(d0), self._midnight(d1), self._midnight(self.today)
+        samples = [(lo0 + 3600, 60, 60, hi + 50000, hi + 500000),
+                   (lo1 + 3600, 85, 85, hi + 50000, hi + 500000)]  # remaining rose: top-up
+        days = self._run(samples, d0, d1)["days"]
+        self.assertEqual(days[0]["daily"]["used"], 40)
+        self.assertEqual(days[1]["daily"]["used"], 15)
+
+    def test_resetless_sample_valid_unless_a_known_reset_contradicts(self):
+        d = self.today - timedelta(days=1)
+        lo, hi = self._midnight(d), self._midnight(self.today)
+        alone = [(lo + 3600, 70, 80, None, hi + 500000)]
+        day = self._run(alone, d, d)["days"][0]
+        self.assertEqual((day["daily"]["used"], day["daily"]["reset"]), (30, None))
+        reset = lo + 40000
+        samples = alone + [(lo + 39000, 75, 78, reset, hi + 500000),      # still pre-reset
+                           (reset + 1000, 95, 77, hi + 86400, hi + 500000)]
+        day = self._run(samples, d, d)["days"][0]
+        self.assertEqual(day["daily"]["used"], 5)                        # resetless one superseded
+        self.assertEqual(day["daily"]["prev_used"], 25)
+        self.assertEqual(day["daily"]["reset_at"], reset)
 
 
 if __name__ == "__main__":

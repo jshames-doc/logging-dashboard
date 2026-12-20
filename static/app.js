@@ -167,6 +167,63 @@ function runwayCardHTML(name, c, now) {
   </div>`;
 }
 
+/* Cards are <button>s opening the quota-history dialog. Their nodes are
+   built once and only their contents updated, because the ping/30s tick
+   refreshes would otherwise destroy a focused trigger. The innerHTML path
+   below is a fallback for the DOM-less unit-test harness. */
+const rwCards = {};
+let rwNoteEl = null;
+
+function runwayCardEl(name) {
+  if (rwCards[name]) return rwCards[name];
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = "runway-card";
+  el.title = "Show quota history";
+  const top = document.createElement("div");
+  top.className = "rw-top";
+  const lbl = document.createElement("span");
+  lbl.className = "rw-lbl";
+  lbl.textContent = `${name[0].toUpperCase() + name.slice(1)} quota used`;
+  const val = document.createElement("span");
+  val.className = "rw-val";
+  top.appendChild(lbl);
+  top.appendChild(val);
+  const meter = document.createElement("div");
+  meter.className = "meter";
+  meter.setAttribute("role", "meter");
+  meter.setAttribute("aria-valuemin", "0");
+  meter.setAttribute("aria-valuemax", "100");
+  const bar = document.createElement("i");
+  meter.appendChild(bar);
+  const reset = document.createElement("div");
+  reset.className = "rw-reset";
+  el.appendChild(top);
+  el.appendChild(meter);
+  el.appendChild(reset);
+  el.addEventListener("click", () => openQuotaHistory(name, el));
+  return (rwCards[name] = { el, val, meter, bar, reset });
+}
+
+function updateRunwayCard(card, c, now) {
+  const remaining = c.remaining == null ? null : Math.round(Math.min(100, Math.max(0, c.remaining)));
+  const pct = remaining == null ? null : 100 - remaining;
+  card.val.textContent = pct == null ? "—" : `${pct}%`;
+  card.meter.className = `meter ${remaining == null || remaining <= 0 ? "empty" : remaining < 20 ? "low" : remaining <= 50 ? "warn" : "good"}`;
+  card.bar.style.width = `${pct || 0}%`;
+  const exhaustIn = c.exhausts_at == null ? null : Math.max(0, c.exhausts_at - now);
+  if (pct == null) {
+    card.meter.removeAttribute("aria-valuenow");
+    card.meter.setAttribute("aria-valuetext", "Quota unknown");
+  } else {
+    card.meter.setAttribute("aria-valuenow", String(pct));
+    card.meter.setAttribute("aria-valuetext", `${pct} percent used${c.status === "ok" && exhaustIn ? `; projected to run out in ${rwDurWords(exhaustIn)}` : ""}`);
+  }
+  card.reset.textContent = c.reset == null ? "Reset time unknown"
+    : c.reset <= now ? "Reset time passed — waiting for a fresh sample"
+    : `Resets in ${rwDur(c.reset - now)} · ${rwClock(c.reset)}`;
+}
+
 function setRunway(r) {
   if (!r || typeof r !== "object") return;
   const same = state.runway && JSON.stringify(state.runway) === JSON.stringify(r);
@@ -196,14 +253,170 @@ function renderRunway() {
     }
     return;
   }
-  el.innerHTML = counters.map(([n, c]) => runwayCardHTML(n, c, now)).join("") +
-    (r.error ? `<div class="runway-note">Quota fetch failed — showing the last sample from ${r.history && r.history.newest ? rwAgo(now - r.history.newest) : "earlier"}.</div>` : "");
+  if (typeof document.createElement === "function") {
+    const names = counters.map(([n]) => n);
+    for (const n of Object.keys(rwCards))
+      if (!names.includes(n)) { rwCards[n].el.remove(); delete rwCards[n]; }
+    for (const [n, c] of counters) {
+      const card = runwayCardEl(n);
+      updateRunwayCard(card, c, now);
+      el.appendChild(card.el);  // re-append keeps daily → weekly order
+    }
+    if (r.error) {
+      if (!rwNoteEl) { rwNoteEl = document.createElement("div"); rwNoteEl.className = "runway-note"; }
+      rwNoteEl.textContent = `Quota fetch failed — showing the last sample from ${r.history && r.history.newest ? rwAgo(now - r.history.newest) : "earlier"}.`;
+      el.appendChild(rwNoteEl);
+    } else if (rwNoteEl) rwNoteEl.remove();
+  } else {
+    el.innerHTML = counters.map(([n, c]) => runwayCardHTML(n, c, now)).join("") +
+      (r.error ? `<div class="runway-note">Quota fetch failed — showing the last sample from ${r.history && r.history.newest ? rwAgo(now - r.history.newest) : "earlier"}.</div>` : "");
+  }
   el.hidden = false;
   const sig = counters.map(([n, c]) => `${n}:${c.status}`).join(",");
   if (sig !== state.runwaySig)
     $("runway-status").textContent = counters.map(([n, c]) => `${n} quota ${c.status}`).join("; ");
   state.runwaySig = sig;
 }
+
+/* quota history dialog: per-date bars for the daily or weekly counter. The
+   response carries both counters, so switching mode never refetches — only
+   opening the dialog or changing the range does. */
+const qh = { mode: "daily", data: null, loading: false, error: null, seq: 0, opener: null };
+const qhISODate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const qhClock = (t) => new Date(t * 1000).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+const qhDay = (s) => mdShort(new Date(s + "T00:00:00"));
+
+function openQuotaHistory(mode, opener) {
+  qh.mode = mode === "weekly" ? "weekly" : "daily";
+  qh.opener = opener || null;
+  const today = new Date();
+  $("qh-from").value = qhISODate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6));
+  $("qh-to").value = qhISODate(today);
+  if (!$("quota-history").open) $("quota-history").showModal();
+  renderQuotaHistory();
+  loadQuotaHistory();
+}
+
+async function loadQuotaHistory() {
+  const seq = ++qh.seq;
+  qh.loading = true;
+  qh.error = null;
+  renderQuotaHistory();
+  const p = new URLSearchParams();
+  if ($("qh-from").value) p.set("from", $("qh-from").value);
+  if ($("qh-to").value) p.set("to", $("qh-to").value);
+  try {
+    const d = await (await fetch("/api/quota-history?" + p)).json();
+    if (seq !== qh.seq) return;
+    if (d.error) { qh.error = d.error; qh.data = null; }
+    else qh.data = d;
+  } catch (e) {
+    if (seq !== qh.seq) return;
+    qh.error = e.message || "request failed";
+  } finally {
+    if (seq === qh.seq) { qh.loading = false; renderQuotaHistory(); }
+  }
+}
+
+function renderQuotaHistory() {
+  const d = qh.data, days = d && d.days || [];
+  const today = d && d.today || qhISODate(new Date());
+  $("qh-daily").classList.toggle("on", qh.mode === "daily");
+  $("qh-weekly").classList.toggle("on", qh.mode === "weekly");
+  $("qh-title").innerHTML = `${qh.mode === "daily" ? "Daily" : "Weekly"} <em>quota used</em>`;
+  $("qh-scope").textContent = qh.mode === "daily"
+    ? "Last valid sample of each local date — observations, not end-of-day totals."
+    : "Last valid sample of each date — the weekly counter resets on the provider's schedule, not on Monday.";
+  $("qh-next").disabled = !$("qh-to").value || $("qh-to").value >= today;
+  $("qh-apply").disabled = qh.loading;
+  const note = $("qh-note"), plot = $("qh-plot"), x = $("qh-x"), meta = $("qh-meta");
+  if (qh.loading) {
+    plot.innerHTML = ""; x.innerHTML = ""; meta.textContent = "";
+    note.textContent = "Loading quota history…";
+    note.hidden = false;
+    return;
+  }
+  if (qh.error) {
+    plot.innerHTML = ""; x.innerHTML = ""; meta.textContent = "";
+    note.textContent = `Quota history unavailable: ${qh.error}`;
+    note.hidden = false;
+    return;
+  }
+  const covered = days.filter((day) => day[qh.mode] && day[qh.mode].used != null).length;
+  plot.innerHTML = days.map((day) => {
+    const c = day[qh.mode] || {}, isToday = day.date === today;
+    const parts = [];
+    if (c.used != null) {
+      parts.push(`${c.used}% used`);
+      if (c.sampled_at) parts.push(`sampled ${qhClock(c.sampled_at)}`);
+    } else if (c.observed_at) {
+      parts.push(`no valid sample — the day's last sample ${qhClock(c.observed_at)} predates a reset`);
+    } else parts.push("no sample");
+    if (c.reset_at != null) parts.push(`${qh.mode} quota reset at ${qhClock(c.reset_at)}`);
+    if (c.prev_used != null) parts.push(`previous cycle closed near ${c.prev_used}% used`);
+    if (isToday) parts.push("today — partial day");
+    const aria = `${qhDay(day.date)}: ${parts.join("; ")}`;
+    const cls = `qh-col${isToday ? " today" : ""}${c.used == null ? " miss" : ""}${c.reset_at != null ? " rst" : ""}`;
+    const bar = c.used == null
+      ? `<span class="qh-none" aria-hidden="true">—</span>`
+      : `<div class="qh-bar${c.used === 0 ? " zero" : ""}" style="height:${Math.max(0, Math.min(100, c.used))}%"></div>` +
+        (c.used === 0 ? `<span class="qh-zerolab" aria-hidden="true">0%</span>` : "");
+    return `<div class="${cls}" tabindex="0" role="img" title="${esc(aria)}" aria-label="${esc(aria)}">` +
+      (c.reset_at != null ? `<span class="qh-rmark" aria-hidden="true">↻</span>` : "") + bar + `</div>`;
+  }).join("");
+  const step = Math.ceil(days.length / 12);
+  x.innerHTML = days.map((day, i) =>
+    `<span title="${esc(day.date)}">${day.date === today ? "today" : i % step === 0 ? esc(qhDay(day.date)) : ""}</span>`).join("");
+  $("qh-legend").innerHTML =
+    `<span class="lg"><i class="qh-sw"></i>% used</span>` +
+    `<span class="lg"><i class="qh-sw miss"></i>no sample</span>` +
+    `<span class="lg"><span class="qh-rmark">↻</span> reset day</span>`;
+  const cov = d && d.coverage || {};
+  meta.textContent = days.length
+    ? `${cov.samples || 0} samples recorded${cov.first && cov.last ? ` · ${mdShort(new Date(cov.first * 1000))} → ${mdShort(new Date(cov.last * 1000))}` : ""}`
+    : "";
+  if (!days.length) {
+    note.textContent = "No quota history yet — samples accrue while the dashboard is open and from the scheduled sampler.";
+    note.hidden = false;
+  } else if (!covered) {
+    note.textContent = `No valid ${qh.mode} samples in this range — bars show observations only; widen the dates or wait for more usage.`;
+    note.hidden = false;
+  } else note.hidden = true;
+}
+
+function qhShiftRange(n) {
+  const parse = (v) => (v ? new Date(v + "T00:00:00") : null);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  let f = parse($("qh-from").value) || new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6);
+  let t = parse($("qh-to").value) || today;
+  const span = t - f;
+  f = new Date(f.getFullYear(), f.getMonth(), f.getDate() + n);
+  t = new Date(t.getFullYear(), t.getMonth(), t.getDate() + n);
+  if (t > today) { t = today; f = new Date(t.getTime() - span); }
+  $("qh-from").value = qhISODate(f);
+  $("qh-to").value = qhISODate(t);
+  loadQuotaHistory();
+}
+
+[["qh-daily", "daily"], ["qh-weekly", "weekly"]].forEach(([id, m]) =>
+  $(id).addEventListener("click", () => { if (qh.mode !== m) { qh.mode = m; renderQuotaHistory(); } }));
+$("qh-apply").addEventListener("click", () => loadQuotaHistory());
+["qh-from", "qh-to"].forEach((id) => $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") loadQuotaHistory(); }));
+$("qh-prev").addEventListener("click", () => qhShiftRange(-7));
+$("qh-next").addEventListener("click", () => qhShiftRange(7));
+$("qh-last7").addEventListener("click", () => {
+  const today = new Date();
+  $("qh-from").value = qhISODate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6));
+  $("qh-to").value = qhISODate(today);
+  loadQuotaHistory();
+});
+$("qh-close").addEventListener("click", () => $("quota-history").close());
+$("quota-history").addEventListener("click", (e) => e.target === $("quota-history") && $("quota-history").close());
+$("quota-history").addEventListener("close", () => {
+  if (qh.opener) qh.opener.focus();
+  qh.opener = null;
+});
 
 /* Clear lives in the header actions; show it only while a filter is active */
 function filtersActive() {

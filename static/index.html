@@ -208,6 +208,41 @@
     <p class="prices-foot">Response dates use your local timezone · deduplicated across forks · unpriced models excluded from cost · TPS = output tokens ÷ generation time · TTFT = avg time to first token</p>
   </dialog>
 
+  <dialog id="quota-history" class="prices qh">
+    <div class="prices-head">
+      <div>
+        <span class="eyebrow">Quota history</span>
+        <h2 id="qh-title">Daily <em>quota used</em></h2>
+        <p class="prices-src" id="qh-scope">Last valid sample of each local date — observations, not end-of-day totals.</p>
+      </div>
+      <button class="btn ghost close" id="qh-close" aria-label="Close">✕</button>
+    </div>
+    <div class="report-tools qh-tools">
+      <div class="chart-metrics" role="group" aria-label="Quota counter">
+        <button id="qh-daily" class="btn ghost" type="button">Daily</button>
+        <button id="qh-weekly" class="btn ghost" type="button">Weekly</button>
+      </div>
+      <label class="field">From <input id="qh-from" type="date"></label>
+      <label class="field">To <input id="qh-to" type="date"></label>
+      <button id="qh-apply" class="btn">Apply</button>
+      <button id="qh-prev" class="btn ghost" type="button" title="Show the previous 7 days">← 7 days</button>
+      <button id="qh-next" class="btn ghost" type="button" title="Show the next 7 days">7 days →</button>
+      <button id="qh-last7" class="btn ghost" type="button" title="Show the last 7 days">Last 7 days</button>
+    </div>
+    <div class="qh-chart">
+      <div class="chart-head">
+        <div class="chart-legend" id="qh-legend"></div>
+        <span class="xray-chart-meta" id="qh-meta"></span>
+      </div>
+      <div class="qh-scroll">
+        <div class="chart-plot qh-plot" id="qh-plot"></div>
+        <div class="chart-x" id="qh-x"></div>
+      </div>
+      <p class="empty" id="qh-note" hidden></p>
+    </div>
+    <p class="prices-foot">% used = 100 − quota remaining · bars are the last valid sample of each date; unsampled dates are marked, not interpolated · ↻ marks a reset inside that date (bar shows the new cycle; hover for the old cycle's last reading)</p>
+  </dialog>
+
   <section class="totals" id="totals"></section>
 
   <section class="filters">

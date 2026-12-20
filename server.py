@@ -25,7 +25,7 @@ from pricing import LONG_PROMPT_TOKENS, cost
 
 ROOT = Path(__file__).resolve().parent
 APP_TITLE = "Session Ledger"  # matches <title> in static/index.html and the installed web-app shortcut
-APP_VERSION = "1.0"
+APP_VERSION = "1.2"
 
 
 def _configured_dbs():
@@ -849,6 +849,84 @@ def quota_runway(samples=None, quota_data=None, now=None):
                 "daily": dict(_RUNWAY_UNKNOWN), "weekly": dict(_RUNWAY_UNKNOWN)}
 
 
+def _counter_day(pts, resets, lo, cutoff):
+    """One counter's bar for a local date.
+
+    pts are the counter's chronological (t, remaining, reset) samples; resets
+    are its sorted recorded reset instants. The bar is the latest in-day
+    sample whose cycle hadn't ended by the cutoff: any recorded reset R with
+    t < R < cutoff supersedes the sample, whether R is the sample's own
+    (expired) or another reported one (metadata-less or shifted cycles). A
+    boundary exactly at cutoff is the next day's business, not this day's.
+    prev_used keeps the old cycle's closing observation; reset_at marks an
+    in-day reset so the bar change is explained."""
+    in_day = [(t, v, r) for t, v, r in pts if lo <= t < cutoff]
+    valid = prev = None
+    for t, v, r in in_day:
+        i = bisect.bisect_right(resets, t)
+        if i < len(resets) and resets[i] < cutoff:
+            prev = (t, v, resets[i])
+        else:
+            valid = (t, v, r)
+    return {"used": 100 - valid[1] if valid else None,
+            "sampled_at": valid[0] if valid else None,
+            "reset": valid[2] if valid else None,
+            "prev_used": 100 - prev[1] if prev else None,
+            "reset_at": prev[2] if prev else
+            max((r for r in resets if lo <= r < cutoff), default=None),
+            "observed_at": in_day[-1][0] if in_day else None}
+
+
+def quota_history_days(samples, from_day=None, to_day=None, now=None):
+    """Per-local-date quota observations for /api/quota-history.
+
+    One row per calendar date, each with a daily and weekly bar: `used` is
+    100 - remaining from the latest sample taken that date whose reset cycle
+    was still open at the day's cutoff (next local midnight, or now for
+    today) — no carrying across unsampled dates and no forced monotonicity
+    (a top-up lowers used). Day bounds are real local midnights, not 86,400s
+    steps. Returns {"error": ...} for invalid ranges."""
+    try:
+        now = int(time.time()) if now is None else int(now)
+    except (TypeError, ValueError):
+        now = int(time.time())
+    today = date.fromtimestamp(now)
+    try:
+        first = date.fromisoformat(from_day) if from_day else today - timedelta(days=6)
+        last = date.fromisoformat(to_day) if to_day else today
+    except (TypeError, ValueError):
+        return {"error": "from and to must be YYYY-MM-DD dates"}
+    if first > last:
+        return {"error": "'from' must not be after 'to'"}
+    if first > today:
+        return {"error": "the range is entirely in the future"}
+    last = min(last, today)
+    if (last - first).days > 89:
+        return {"error": "the range is limited to 90 days"}
+    samples = _norm_samples(samples)
+    cols = {}
+    for name, (vidx, ridx, _period) in _RUNWAY_COUNTERS.items():
+        resets = sorted({s[ridx] for s in samples if isinstance(s[ridx], int)})
+        pts = sorted((s[0], s[vidx], s[ridx]) for s in samples
+                     if isinstance(s[vidx], (int, float)))
+        cols[name] = (pts, resets)
+    midnight = lambda d: int(datetime(d.year, d.month, d.day).timestamp())
+    days, d = [], first
+    while d <= last:
+        cutoff = min(midnight(d + timedelta(days=1)), now)
+        row = {"date": d.isoformat()}
+        for name, (pts, resets) in cols.items():
+            row[name] = _counter_day(pts, resets, midnight(d), cutoff)
+        days.append(row)
+        d += timedelta(days=1)
+    return {"from": first.isoformat(), "to": last.isoformat(),
+            "today": today.isoformat(), "generated": now,
+            "coverage": {"samples": len(samples),
+                         "first": samples[0][0] if samples else None,
+                         "last": samples[-1][0] if samples else None},
+            "days": days}
+
+
 PING_TIMEOUT = 420  # fallback for pages without a presence stream: page pings every 20s and
                     # Chrome may throttle hidden pages to ~1/5min (intensive throttling)
 BYE_GRACE = 30  # after the last dashboard goes away, wait this long for a reload/second window
@@ -1001,6 +1079,13 @@ class Handler(SimpleHTTPRequestHandler):
                                      from_day=q.get("from", [None])[0] or None,
                                      to_day=q.get("to", [None])[0] or None,
                                      group=group, hidden=q.get("hidden") == ["1"]))
+        if self.path.startswith("/api/quota-history"):
+            q = parse_qs(urlsplit(self.path).query)
+            hist = load_quota_history() or list(_quota_hist)  # disk-fresh: includes --sample-only writes
+            res = quota_history_days(hist,
+                                     from_day=q.get("from", [None])[0] or None,
+                                     to_day=q.get("to", [None])[0] or None)
+            return self._json(res, 400 if "error" in res else 200)
         return super().do_GET()
 
     def do_POST(self):
