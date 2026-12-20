@@ -9,7 +9,6 @@ import os
 import re
 import socket
 import sqlite3
-import subprocess
 import sys
 import threading
 import time
@@ -29,135 +28,23 @@ APP_TITLE = "Session Ledger"  # matches <title> in static/index.html and the ins
 APP_VERSION = "1.0"
 
 
-WSL_SNAP_ROOT = ROOT / ".cache" / "wsl"
-_WSL_UNC = re.compile(r"^//wsl(?:\.localhost|\$)/([^/]+)(/.*)$", re.I)
-_WSL_DEVIN_DB = re.compile(r"^/home/([^/]+)/\.local/share/devin/([^/]+)/sessions\.db$")
-
-
-def _wsl_distros():
-    """Registered WSL distro names ('wsl.exe -l -q'); empty when WSL is absent."""
-    try:
-        p = subprocess.run(["wsl.exe", "-l", "-q"], capture_output=True, text=True, timeout=15)
-        if p.returncode != 0:
-            return []
-        return [l for l in (s.strip() for s in p.stdout.replace("\x00", "").splitlines()) if l]
-    except (OSError, subprocess.SubprocessError):
-        return []
-
-
-def _wsl_key(distro, linux):
-    """Snapshot dir / Source label for a WSL database, e.g. 'wsl-ubuntu-jeff-cli'."""
-    m = _WSL_DEVIN_DB.match(linux)
-    tail = f"{m.group(1)}-{m.group(2)}" if m else (linux.rstrip("/").rsplit("/", 2)[-2] or "db")
-    return f"wsl-{distro}-{tail}".lower()
-
-
-def _wsl_dbs():
-    """{snapshot key: {"distro", "linux"}} for each WSL sessions.db — either
-    SESSIONS_DB entries given as \\wsl.localhost/\\wsl$ UNC paths, or (by
-    default) every /home/*/.local/share/devin/*/sessions.db found in each
-    running distro."""
-    found = {}
-
-    def add(distro, linux):
-        found[_wsl_key(distro, linux)] = {"distro": distro, "linux": linux}
-
-    env = os.environ.get("SESSIONS_DB")
-    if env:
-        for raw in env.split(os.pathsep):
-            m = _WSL_UNC.match(raw.strip().replace("\\", "/"))
-            if m and m.group(2).lower().endswith("/sessions.db"):
-                add(m.group(1), m.group(2))
-        return found
-    for distro in _wsl_distros():
-        root = f"//wsl.localhost/{distro}"
-        try:
-            homes = list(Path(root + "/home").iterdir())
-        except OSError:
-            continue  # distro not running
-        for home in homes:
-            try:
-                subs = [s for s in (home / ".local" / "share" / "devin").iterdir()
-                        if (s / "sessions.db").exists()]
-            except OSError:
-                continue
-            for s in subs:
-                add(distro, (s / "sessions.db").as_posix()[len(root):])
-    return found
-
-
-WSL_DBS = _wsl_dbs()
-
-
 def _configured_dbs():
-    """SESSIONS_DB may hold several paths joined by os.pathsep (';' on Windows);
-    \\wsl.localhost/\\wsl$ UNC paths become local snapshots (see sync_wsl_dbs).
-    By default both Devin databases are read: the CLI's and the IDE's (cli-next),
-    plus any sessions.db found in WSL distros, each included only if the file
-    exists at refresh time."""
+    r"""SESSIONS_DB may hold several paths joined by os.pathsep (';' on Windows).
+    By default every sessions.db in a direct subfolder of %APPDATA%\devin is
+    read (the CLI's 'cli', the IDE's 'cli-next', archives, ...), each included
+    only if the file exists at refresh time."""
     env = os.environ.get("SESSIONS_DB")
     if env:
-        paths = []
-        for raw in env.split(os.pathsep):
-            raw = raw.strip()
-            if not raw:
-                continue
-            m = _WSL_UNC.match(raw.replace("\\", "/"))
-            paths.append(WSL_SNAP_ROOT / _wsl_key(m.group(1), m.group(2)) / "sessions.db"
-                         if m else Path(raw))
-        return paths
+        return [Path(raw) for raw in (r.strip() for r in env.split(os.pathsep)) if raw]
     appdata = Path(os.environ.get("APPDATA", "")) / "devin"
-    paths = [appdata / "cli" / "sessions.db", appdata / "cli-next" / "sessions.db"]
-    paths += [WSL_SNAP_ROOT / k / "sessions.db" for k in WSL_DBS]
-    return paths
+    return sorted(appdata.glob("*/sessions.db"))
 
 
 def _db_label(path, paths):
     """Short per-database tag for the Source column: the parent folder name
-    ('cli', 'cli-next', 'wsl-ubuntu-jeff-cli'), unless two configured DBs share it."""
+    ('cli', 'cli-next', 'cli-archive'), unless two configured DBs share it."""
     name = path.parent.name or path.stem
     return name if sum(p.parent.name == name for p in paths) == 1 else str(path)
-
-
-def _wsl_linux_path(win_path):
-    """'C:\\x\\y' -> '/mnt/c/x/y' for the distro's /mnt/<drive> mount."""
-    p = str(Path(win_path).resolve()).replace("\\", "/")
-    return re.sub(r"^([A-Za-z]):/", lambda m: f"/mnt/{m.group(1).lower()}/", p)
-
-
-def sync_wsl_dbs():
-    """Snapshot each WSL sessions.db into .cache/wsl/<key>/ via SQLite's online
-    backup run inside the distro (wsl.exe python3). Windows sqlite can't open
-    the \\wsl UNC path in URI mode, and backup() yields a consistent copy of the
-    live WAL database. A stale snapshot is removed when the copy fails so the
-    source drops out of the scan instead of showing old data."""
-    for key, spec in WSL_DBS.items():
-        snap = WSL_SNAP_ROOT / key / "sessions.db"
-        code = ("import os, sqlite3;"
-                f"src, dst = {spec['linux']!r}, {_wsl_linux_path(snap)!r};"
-                "os.makedirs(os.path.dirname(dst), exist_ok=True);"
-                "s = sqlite3.connect('file:' + src + '?mode=ro', uri=True);"
-                "d = sqlite3.connect(dst);"
-                "s.backup(d); d.close(); s.close()")
-        try:
-            ok = subprocess.run(["wsl.exe", "-d", spec["distro"], "--",
-                                 "python3", "-c", code],
-                                capture_output=True, timeout=60).returncode == 0
-        except (OSError, subprocess.SubprocessError):
-            ok = False
-        if not ok:
-            for ext in ("", "-wal", "-shm"):
-                try:
-                    Path(str(snap) + ext).unlink()
-                except OSError:
-                    pass
-
-
-def _src_display(path):
-    """Path shown for a source in /api/data: WSL snapshots display as their
-    Linux path rather than the .cache copy."""
-    spec = WSL_DBS.get(path.parent.name) if path.parent.parent == WSL_SNAP_ROOT else None
-    return f"wsl:{spec['linux']}" if spec else str(path)
 
 
 DB_PATHS = _configured_dbs()
@@ -607,7 +494,8 @@ def allowance(samples, sessions, from_day=None, to_day=None, hidden=False):
 class State:
     def __init__(self):
         self.lock = threading.Lock()
-        self.sessions = load_cache()
+        # drop snapshots left over from removed sources (e.g. wsl-* dbs)
+        self.sessions = {k: v for k, v in load_cache().items() if not k.startswith("wsl-")}
         if cloud_sessions.configured():
             # the cloud file is authoritative; sessions_cache may hold stale copies
             self.sessions = {k: v for k, v in self.sessions.items() if not k.startswith("cloud:")}
@@ -625,7 +513,6 @@ class State:
 
     def _refresh(self):
         try:
-            sync_wsl_dbs()
             merged, done, total = {}, 0, 0
             for src, path in DB_SOURCES:
                 if not path.exists():
@@ -1075,7 +962,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.startswith("/api/data"):
-            dbs = " + ".join(_src_display(p) for _, p in DB_SOURCES if p.exists())
+            dbs = " + ".join(str(p) for _, p in DB_SOURCES if p.exists())
             q = quota()  # fetch first so the fresh sample lands in history before rows are stamped
             return self._json({"status": STATE.status, "db": dbs, "version": APP_VERSION,
                                "rows": flatten(STATE.sessions), "cloud": cloud_sessions.status(),
@@ -1176,7 +1063,6 @@ def run_sample_only():
 def main():
     if "--sample-only" in sys.argv:
         sys.exit(run_sample_only())
-    sync_wsl_dbs()  # populate WSL snapshots before the sessions.db existence check
     if not any(p.exists() for _, p in DB_SOURCES) and not cloud_sessions.configured():
         sys.exit("no sessions.db found (looked in "
                  + ", ".join(str(p) for _, p in DB_SOURCES)

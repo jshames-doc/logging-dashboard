@@ -1,11 +1,11 @@
 # Session Ledger
 
 A local, read-only dashboard for token usage across your Devin sessions.
-It reads the Devin `sessions.db` files directly from your machine — both the
-CLI's (`%APPDATA%\devin\cli`) and the IDE's (`%APPDATA%\devin\cli-next`) when
-present, plus any `~/.local/share/devin/*/sessions.db` inside running **WSL**
-distros — aggregates token metrics per session and model, estimates cost at
-published rates, and serves a single-page dashboard on `127.0.0.1`.
+It reads the Devin `sessions.db` files directly from your machine — every
+`sessions.db` in a direct subfolder of `%APPDATA%\devin` (the CLI's `cli`, the
+IDE's `cli-next`, archives, and so on) — aggregates token metrics per session
+and model, estimates cost at published rates, and serves a single-page
+dashboard on `127.0.0.1`.
 It can also list your **Devin Cloud** sessions (the ones started from
 app.devin.ai, automations, etc.) as a third source, if you give it a personal
 access token — see below. Your session data never leaves your machine.
@@ -33,9 +33,13 @@ the shortcut/exe to launch, and `DASHBOARD_APP=browser` forces the browser.
 Use `run.bat --no-browser` to skip opening it entirely.
 
 Stop it with `stop_server.bat` (kills the `server.py` process on the port) or
-Ctrl+C in the server window. The server also exits on its own ~90s after the
-dashboard tab/window closes — the page pings the server every 20s and it shuts
-down once pings stop (`--no-browser` keeps it running).
+Ctrl+C in the server window. The server also exits on its own about 30s after
+the last dashboard window closes: the page holds an `EventSource` stream open
+to `/api/presence` for its whole lifetime and signals `/api/bye` on unload, so a
+reload or a second window can reconnect first. If a page never opens that
+stream, it falls back to shutting down after ~7 minutes without a ping —
+browsers throttle timers in hidden tabs, so pings alone aren't reliable.
+`--no-browser` keeps it running.
 
 ### macOS / Linux
 
@@ -47,27 +51,20 @@ SESSIONS_DB=/path/to/sessions.db python server.py
 
 `SESSIONS_DB` is required there because the default paths use `%APPDATA%`.
 It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
-On Windows, a `\\wsl.localhost\<distro>\...` or `\\wsl$\<distro>\...` path is
-snapshotted locally before scanning (see below).
-
-### WSL
-
-Devin sessions created inside WSL are picked up automatically: at each scan the
-server lists running distros (`wsl.exe -l -q`), finds every
-`/home/*/.local/share/devin/*/sessions.db`, and snapshots it to
-`.cache/wsl/<key>/sessions.db` using SQLite's online backup API run inside the
-distro (`wsl.exe` + `python3`) — Windows sqlite can't open the `\\wsl` UNC path
-directly, and the backup gives a consistent copy of the live WAL database.
-Those rows get a **Source** label like `wsl-ubuntu-jeff-cli`. Requires `python3`
-in the distro; a stopped distro (or failed copy) drops the source from the
-scan.
 
 ## Using the dashboard
 
-- One row per **(session, model)**. Sessions with no metrics show a single empty row.
+- One row per **(session, model) usage segment**. A session you resume later
+  shows each model's segment on its own row with its own dates — the earlier
+  segment keeps its original start, and the new one is tagged "cont. from …".
+  Sessions with no metrics show a single empty row.
 - **Input** = input tokens + cache-write tokens. **Cached** = cache-read tokens.
 - **TPS** = output tokens ÷ generation time, token-weighted; shown as a column
-  and an "Avg TPS" totals card (also in session details and reports).
+  and an "Avg TPS" totals card (also in session details and reports). Responses
+  that never streamed (first token ≈ completion) are measured by their whole
+  round trip instead, so a few odd rows can't inflate the average.
+- **TTFT** = mean time to first token over the requests that recorded one; shown
+  as a column, an "Avg TTFT" totals card, a details stat, and a report column.
 - Forked branches duplicate assistant responses; they're deduplicated by `request_id`.
 - Filter by search text, model (multi-select), workspace, and date range.
   Toggle "Show hidden" to include hidden sessions. Click column headers to sort.
@@ -88,6 +85,12 @@ scan.
   normal 20-second ping; countdowns tick locally.
 - **Double-click a row** (or focus it and press Enter) for full session details
   across all models, regardless of table filters.
+- In that dialog, the **X-ray** toggle (local sessions only) opens a
+  per-request timeline of the session: summary stats (turns, cost, costliest
+  turn, cache breaks, long-prompt turns, peak prompt), a context-growth chart of
+  cached vs new input per turn with the 100K threshold line and cache-break
+  markers, and a turn table with cumulative cost. Click a turn to see its raw
+  metrics. Unpriced turns are excluded from the cost with a note.
 - **$ Prices** shows the rate card; **Rescan database** re-reads `sessions.db`
   (only sessions whose `last_activity_at` changed are re-aggregated). The
   dashboard also rescans automatically every minute — the button just does
@@ -139,8 +142,9 @@ What you get:
 - Fetching is throttled to at most once per 5 minutes and results are cached
   in `.cache/cloud_sessions.json`, so the dashboard works through API outages.
 - Cloud rows show **Status** (running / suspended / finished, plus the
-  suspend reason), **Spend** (`on_demand_usage`, when your plan reports it —
-  Teams plans only), and **ACU** consumed. Devin doesn't publish enough data
+  suspend reason), **Spend** (`ondemand_usd`, when your plan reports it —
+  Teams plans only; a `~$est.` quota-drain estimate is appended where quota
+  history allows it), and **ACU** consumed. Devin doesn't publish enough data
   to compute a token cost for cloud sessions, so their Cost is `—`, never a
   fake `$0`.
 - The details dialog shows the session's app.devin.ai link, PR links, origin,
@@ -179,7 +183,7 @@ stored in this repository.
 
 | Env var          | Default                                                    | Purpose                              |
 |------------------|------------------------------------------------------------|--------------------------------------|
-| `SESSIONS_DB`    | `%APPDATA%\devin\cli\sessions.db`, `...\cli-next\…`, and WSL dbs | Database paths (`os.pathsep`-joined; WSL UNC paths allowed) |
+| `SESSIONS_DB`    | every `%APPDATA%\devin\*\sessions.db`                 | Database paths (`os.pathsep`-joined)      |
 | `DASHBOARD_PORT` | `8765`                                                     | Port to listen on                    |
 | `DASHBOARD_APP`  | installed "Session Ledger" web app, else browser           | App/browser to open; `browser` forces a browser tab |
 | `DEVIN_API_TOKEN` / `DEVIN_ORG_ID` | unset (cloud sync off)          | Devin Cloud PAT + org ID; `cloud_config.json` also works |
@@ -207,11 +211,12 @@ for cache-write rates and models the catalog doesn't cover.
   `--catalog-file resp.json` parse saved fixtures (both together = fully
   offline).
 - Each rate records its provenance (`rate_sources`) and the Prices dialog
-  groups models into tiers: Live, Live·cached, Self-serve, Devin Enterprise,
-  Enterprise SaaS, Legacy, and Manual. Models with no matching rate (e.g.
-  summarizer/compactor models) show `—` instead of a price — there are no
-  cache-write heuristics, so a catalog model without a published cache-write
-  rate stays partially unpriced.
+  groups models into tiers: Live, Live·cached, Live·est, Self-serve, Devin
+  Enterprise, Enterprise SaaS, Legacy, and Manual. Models with no matching rate
+  (e.g. summarizer/compactor models) show `—` instead of a price. A catalog
+  model with no published cache-write rate is still priced, with cache-write
+  estimated at its input rate (tier `Live·est`); the estimate is never trusted,
+  so a later docs or prior-snapshot value replaces it.
 - `pricing_manual.json` holds hand-entered rates for models Devin doesn't
   publish. It's never overwritten by the updater — published rates win on
   collision, and entries active under the previous snapshot are protected
@@ -241,8 +246,11 @@ static/              Single-page dashboard (index.html, app.js, style.css)
 run.bat / stop_server.bat / update_prices.bat   Windows helpers
 sample_quota.bat / register_sampler.bat / unregister_sampler.bat   Quota sampler
 test_server.py       Unit tests
+cloud-sessions-plan.md       Design notes for the Devin Cloud source
 quota-runway-build-spec.md   Design spec for quota runway projections
 screenshot.png       Dashboard screenshot used above
+ledger.ico           Application icon
+.gitignore           Keeps cloud_config.json, .cache/ and local artifacts out of git
 .cache/              Generated at runtime: sessions_cache.json, quota_history.json, cloud_sessions.json, sampler.log
 ```
 
