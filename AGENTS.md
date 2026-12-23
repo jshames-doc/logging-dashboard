@@ -162,7 +162,7 @@
   columns into `state.colWidths` -> `ledger.colWidths`, painted through `#colg` under `table-layout: fixed` (`.sized` class
   on `#tbl`) once the first render with rows seeds widths measured from auto layout — `title` stays widthless to absorb
   leftover table width (a resized `title` switches the leftover to proportional distribution).
-- Quota columns (Daily % / Weekly %): `server.quota()` calls the CLI's `GetUserStatus` endpoint
+- Quota columns (Daily used / Weekly used): `server.quota()` calls the CLI's `GetUserStatus` endpoint
   (`{api_server_url}/exa.seat_management_pb.SeatManagementService/GetUserStatus`, POST JSON `{"metadata": {...}}`;
   api_key + api_server_url come from `%APPDATA%\devin\credentials.toml` — the metadata block must include ide_name,
   ide_version, extension_name, extension_version or it's a 400; the key never leaves the server). Cached `QUOTA_TTL`=300s;
@@ -176,15 +176,17 @@
   scheduled task runs it every 15 min via `register_sampler.bat`; `unregister_sampler.bat` removes it, `sample_quota.bat`
   runs it manually; each run appends one line to `.cache/sampler.log`). It never opens sessions.db or starts the server.
   `flatten` stamps each row with the latest sample at or before the segment's `last` (bisect on sample time only — values may be
-  None), so columns show quota in effect when that usage segment ended. A value is only valid until that sample's reset for its
-  counter; past the reset the cell shows "—" (tooltip explains), and identical percents re-record when a reset advances.
-  Legacy 3-field samples load padded with unbounded resets. Percent fields only exist on quota-billed plans.
+  None), so columns reflect quota in effect when that usage segment ended. Row/detail cells and quota-column sorting convert
+  the stamped percent-remaining to percent-used (`100 - remaining`, rounded/clamped like the runway cards) in `app.js`;
+  a value is only valid until that sample's reset for its counter, past which the cell shows "—" (tooltip explains), and
+  identical percents re-record when a reset advances. Legacy 3-field samples load padded with unbounded resets. Percent
+  fields only exist on quota-billed plans.
   `server.quota_runway()` projects per-counter burn rate and exhaustion from same-cycle samples (status unknown|exhausted|
   flat|lasts|ok; confidence none|low|medium|high; cycle-average fallback is always low). It's an additive `runway` field on
   `/api/data` and `/api/ping`, rendered by the `#runway` widget after the header (`setRunway`/`renderRunway`/`runwayCardHTML`
   in app.js; the ping response feeds it and a 30 s ticker advances countdowns against `runway.generated`, not the client
-  clock). The API/history values stay percent-remaining, but the runway cards display percent used (`100 - remaining`);
-  their urgency colors still key off remaining.
+  clock). The API/history values stay percent-remaining, while both the runway cards and row/detail quota values display
+  percent used (`100 - remaining`); runway urgency colors still key off remaining.
   The cards are buttons (`runwayCardEl`/`updateRunwayCard`): nodes persist across the ping/30 s re-renders (only
   meter/val/reset contents update) so a focused card is never destroyed; the innerHTML `runwayCardHTML` path is the
   DOM-less test fallback. Clicking one opens `#quota-history`: `GET /api/quota-history?from&to` re-reads the history

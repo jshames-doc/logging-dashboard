@@ -471,6 +471,31 @@ assert.equal(element("f-cols-label").textContent, "Columns");
 assert.ok(element("rows").innerHTML.includes('class="model"'));
 """)
 
+    def test_quota_columns_show_used_and_sort_by_used(self):
+        self.run_script(r"""
+vm.runInContext(`
+  const row = (id, day, week) => ({ id, title: id, model: "m", workspace: "", src: "cli", created: 100,
+    last_activity: 200, first: 100, last: 200, messages: 0, input: 0, output: 0, cached: 0,
+    price: null, hidden: false, quota_day: day, quota_week: week, quota_t: 150 });
+  state.rows = [row("low-use", 90, 80), row("high-use", 20, 30)];
+  state.colOrder = ["quota_day", "quota_week", "title"];
+  state.hiddenCols = new Set();
+  state.sortKey = "quota_day";
+  state.asc = false;
+  render();
+`, context);
+let html = element("rows").innerHTML;
+assert.ok(html.includes(">10%</td>"));   // daily: 100 - 90 remaining
+assert.ok(html.includes(">80%</td>"));   // daily: 100 - 20 remaining
+assert.ok(html.includes(">20%</td>"));   // weekly: 100 - 80 remaining
+assert.ok(html.includes(">70%</td>"));   // weekly: 100 - 30 remaining
+assert.ok(html.includes("Daily quota used · sampled"));
+assert.ok(html.indexOf('data-session-id="high-use"') < html.indexOf('data-session-id="low-use"'));
+vm.runInContext("state.asc = true; render()", context);
+html = element("rows").innerHTML;
+assert.ok(html.indexOf('data-session-id="low-use"') < html.indexOf('data-session-id="high-use"'));
+""")
+
     def test_row_cap_notice_expands_on_click(self):
         self.run_script(r"""
 vm.runInContext(`

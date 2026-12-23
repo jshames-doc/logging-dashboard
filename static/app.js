@@ -4,7 +4,7 @@ const COLS = [
   ["src", "Source"], ["model", "Model"], ["messages", "Msgs"], ["tps", "TPS"], ["ttft", "TTFT"], ["input", "Input"], ["output", "Output"],
   ["cached", "Cached"], ["price", "Est. cost"], ["hit", "Cache hit"],
   ["status", "Status"], ["ondemand_usd", "Spend"], ["acus", "ACU"],
-  ["quota_day", "Daily %"], ["quota_week", "Weekly %"],
+  ["quota_day", "Daily used"], ["quota_week", "Weekly used"],
 ];
 const savedArr = (key) => { try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch { return []; } };
 const savedObj = (key) => { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
@@ -45,10 +45,15 @@ function filtered() {
     (!q || `${r.title} ${r.id} ${r.workspace} ${r.src} ${r.model}`.toLowerCase().includes(q)));
 }
 
+const quotaUsed = (v) => v == null ? null : 100 - Math.round(Math.max(0, Math.min(100, v)));
+const fmtQuota = (v) => v == null ? "—" : quotaUsed(v) + "%";
+const quotaSortKeys = new Set(["quota_day", "quota_week"]);
+const sortValue = (r, k) => quotaSortKeys.has(k) ? quotaUsed(r[k]) : r[k];
+
 function sorted(rows) {
   const k = state.sortKey, dir = state.asc ? 1 : -1;
   return rows.sort((a, b) => {
-    const x = a[k], y = b[k];
+    const x = sortValue(a, k), y = sortValue(b, k);
     const c = x == null ? (y == null ? 0 : 1) : y == null ? -1 : typeof x === "number" ? x - y : String(x).localeCompare(String(y));
     return (c || a.created - b.created) * dir;
   });
@@ -114,15 +119,15 @@ const CELLS = {
     return `<td class="num spend">${main}${est}</td>`;
   },
   acus: (r) => `<td class="num" title="ACUs consumed — priced per order form, no public $ rate">${r.acus == null ? "—" : fmt.format(r.acus)}</td>`,
-  quota_day: (r) => `<td class="num" title="${esc(quotaTitle(r, "daily"))}">${r.quota_day == null ? "—" : r.quota_day + "%"}</td>`,
-  quota_week: (r) => `<td class="num" title="${esc(quotaTitle(r, "weekly"))}">${r.quota_week == null ? "—" : r.quota_week + "%"}</td>`,
+  quota_day: (r) => `<td class="num" title="${esc(quotaTitle(r, "daily"))}">${fmtQuota(r.quota_day)}</td>`,
+  quota_week: (r) => `<td class="num" title="${esc(quotaTitle(r, "weekly"))}">${fmtQuota(r.quota_week)}</td>`,
 };
 
 function quotaTitle(r, which) {
   const label = which === "daily" ? "Daily" : "Weekly";
   const v = which === "daily" ? r.quota_day : r.quota_week;
   if (v != null && r.quota_t != null)
-    return `${label} quota remaining · sampled ${new Date(r.quota_t * 1000).toLocaleString()}`;
+    return `${label} quota used · sampled ${new Date(r.quota_t * 1000).toLocaleString()}`;
   if (r.quota_t != null)
     return `${label} quota unknown · the last sample before this listing ended (${new Date(r.quota_t * 1000).toLocaleString()}) predates a quota reset`;
   const q = state.quota;
@@ -573,8 +578,8 @@ function showCloudSession(session, opener) {
     stat("Devin messages", session.num_devin_messages == null ? "—" : fmt.format(session.num_devin_messages)),
     stat("User messages", session.num_user_messages == null ? "—" : fmt.format(session.num_user_messages)),
     stat("Session size", esc(session.session_size || "—")),
-    stat("Daily quota", session.quota_day != null ? session.quota_day + "%" : "—", "", quotaTitle(session, "daily")),
-    stat("Weekly quota", session.quota_week != null ? session.quota_week + "%" : "—", "", quotaTitle(session, "weekly")),
+    stat("Daily quota used", fmtQuota(session.quota_day), "", quotaTitle(session, "daily")),
+    stat("Weekly quota used", fmtQuota(session.quota_week), "", quotaTitle(session, "weekly")),
   ].join("");
   $("session-breakdown").hidden = true;
   $("session-token-note").hidden = true;
@@ -628,8 +633,8 @@ function showSession(id, src = "", opener = null) {
     stat("Avg TTFT", totals.ttft_n ? fmtTtft(totals.ttft_sum / totals.ttft_n) : "—"),
     stat("Cached", fmt.format(totals.cached), "ca"),
     stat("Cache hit", `${hit.toFixed(1)}%`),
-    stat("Daily quota", latest.quota_day != null ? latest.quota_day + "%" : "—", "", quotaTitle(latest, "daily")),
-    stat("Weekly quota", latest.quota_week != null ? latest.quota_week + "%" : "—", "", quotaTitle(latest, "weekly")),
+    stat("Daily quota used", fmtQuota(latest.quota_day), "", quotaTitle(latest, "daily")),
+    stat("Weekly quota used", fmtQuota(latest.quota_week), "", quotaTitle(latest, "weekly")),
     stat(unpriced && totals.priced ? "Est. cost · partial" : "Est. cost", totals.priced ? fmtPrice(totals.price) : "—"),
   ].join("");
   $("session-models").innerHTML = models.map((r) => `

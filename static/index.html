@@ -138,7 +138,7 @@
     </div>
     <div class="prices-foot">
       <p id="session-cost-note"></p>
-      <p id="session-token-note">*Cache write is included in Input. Cached = cache read. Responses are deduplicated across forks. TPS = output tokens ÷ generation time. TTFT = avg time to first token. Quota = account quota remaining at the session's last activity.</p>
+      <p id="session-token-note">*Cache write is included in Input. Cached = cache read. Responses are deduplicated across forks. TPS = output tokens ÷ generation time. TTFT = avg time to first token. Quota = account quota used at the session's last activity.</p>
     </div>
   </dialog>
 
@@ -290,8 +290,8 @@
           <th data-k="status" title="Cloud session status (status_detail)">Status</th>
           <th data-k="ondemand_usd" class="num" title="Cloud on-demand USD spend reported by the API; ~est. adds the quota-drain estimate">Spend</th>
           <th data-k="acus" class="num" title="ACUs consumed (Agent Compute Units — no public $ rate)">ACU</th>
-          <th data-k="quota_day" class="num" title="Daily quota remaining at this listing's last activity">Daily %</th>
-          <th data-k="quota_week" class="num" title="Weekly quota remaining at this listing's last activity">Weekly %</th>
+          <th data-k="quota_day" class="num" title="Daily quota used at this listing's last activity (100 − remaining)">Daily used</th>
+          <th data-k="quota_week" class="num" title="Weekly quota used at this listing's last activity (100 − remaining)">Weekly used</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>

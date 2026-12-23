@@ -75,12 +75,13 @@ It accepts several paths joined by `os.pathsep` (`;` on Windows, `:` elsewhere).
   restores the defaults).
 - Filter/sort state is kept in the URL hash, so a filtered view survives
   reloads and can be bookmarked.
-- **Daily % / Weekly %** show the account quota remaining at each session's
-  last activity, sampled from the Devin `GetUserStatus` endpoint (the same call
-  the CLI's `/usage` panel makes). A value is only valid until that sample's
-  reset; past it the cell shows `—`. Percent fields only exist on quota-billed
-  plans.
-- The **quota runway** strip under the header shows each quota meter as
+- **Daily used / Weekly used** show the account quota used at each session's
+  last activity. The Devin `GetUserStatus` endpoint (the same call the CLI's
+  `/usage` panel makes) reports percent remaining; the dashboard displays
+  `100 − remaining`, consistently with the runway cards. A value is only valid
+  until that sample's reset; past it the cell shows `—`. Percent fields only
+  exist on quota-billed plans.
+- The **quota runway** strip under the header likewise shows each quota meter as
   percentage used, plus its reset countdown. The widget updates on the page's
   normal 20-second ping; countdowns tick locally. Click a Daily or Weekly card
   to open the **Quota history** chart: one bar per local date showing that
